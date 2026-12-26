@@ -46,6 +46,10 @@ for (const file of ["countries", "countries-far"]) {
 const farIds = new Set<string>(landOf("countries-far").map((f) => f.properties.id));
 for (const id of shapeIds) expect(farIds.has(id), `${id}: 引いて見る用の形がない`);
 
+// 州・都道府県
+const regionNames = new Set<string>(json("public/data/regions.geojson").features.filter((f: any) => f.geometry.type === "Point").map((f: any) => f.properties.name));
+for (const name of ["北海道", "東京都", "沖縄県", "カリフォルニア州", "バイエルン自由州", "イングランド"]) expect(regionNames.has(name), `州・都道府県: ${name}がない`);
+
 const seen = new Set<string>();
 for (const { properties: p } of places) {
   expect(!/[ァ-ヶー](県|郡|地区|州)$/.test(p.name), `${p.name}: 都市名でなく行政区画の名前になっている`);

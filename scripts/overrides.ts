@@ -126,3 +126,11 @@ export const ALIASES: Record<string, string[]> = {
   "Taipei/TWN": ["たいぺい"], "Kaohsiung/TWN": ["たかお"], "Taichung/TWN": ["たいちゅう"],
   "Venice/ITA": ["ベニス", "ヴェネチア"], "Florence/ITA": ["フローレンス"], "Kyiv/UKR": ["キエフ"], "New York/USA": ["NYC"], "Los Angeles/USA": ["LA"], "Ho Chi Minh City/VNM": ["サイゴン"],
 };
+
+/** 元データの区分が市町村で、州や県にあたるものがない国。区画の線も名前も出さない */
+export const NO_REGIONS = new Set(["SVN", "LVA", "MKD", "MLT"]);
+
+/** イギリスは200以上の自治体に分かれているので、4つの国にまとめる */
+export const UK_NATIONS: Record<string, string> = {
+  England: "イングランド", Scotland: "スコットランド", Wales: "ウェールズ", "Northern Ireland": "北アイルランド",
+};

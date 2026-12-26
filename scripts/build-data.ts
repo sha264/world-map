@@ -10,7 +10,7 @@ import mapshaper from "mapshaper";
 import { landHoles } from "./holes";
 import type { Capital, Country, SearchEntry } from "../src/types";
 import {
-  ALIASES, BELONGS_TO, CAPITALS, CITY_NAME, COUNTRY_NAME, DROP, DROP_CITIES, FAMOUS, MERGE_INTO, NO_CAPITAL, UNCLAIMED, UNINHABITED,
+  ALIASES, BELONGS_TO, CAPITALS, CITY_NAME, COUNTRY_NAME, DROP, DROP_CITIES, FAMOUS, MERGE_INTO, NO_CAPITAL, NO_REGIONS, UK_NATIONS, UNCLAIMED, UNINHABITED,
 } from "./overrides";
 
 const CACHE = ".data-src";
@@ -19,6 +19,7 @@ const SOURCES = {
   // 日本政府の立場に沿った国境版(北方領土・竹島など)
   "ne_10m_admin_0_countries_jpn.geojson": `${NE}/ne_10m_admin_0_countries_jpn.geojson`,
   "ne_10m_populated_places.geojson": `${NE}/ne_10m_populated_places.geojson`,
+  "ne_10m_admin_1_states_provinces.geojson": `${NE}/ne_10m_admin_1_states_provinces.geojson`,
   "worldbank_population.json":
     "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&mrnev=1&per_page=400",
 };
@@ -292,6 +293,45 @@ for (const label of countryLabels) {
 const kinds = ["country", "capital", "city"];
 search.sort((a, b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind));
 
+// --- 州・都道府県 ---
+const regionShapes = collection(
+  (await source("ne_10m_admin_1_states_provinces.geojson") as Collection).features.flatMap(({ properties: p, geometry }): Feature[] => {
+    if (!geometry || NO_REGIONS.has(p.adm0_a3)) return [];
+    const nation = p.adm0_a3 === "GBR" ? UK_NATIONS[p.geonunit] : undefined;
+    return [{ type: "Feature", properties: { region: nation ?? p.adm1_code, name: nation ?? p.name_ja ?? "" }, geometry }];
+  }),
+);
+// どの国に属すかは元データの記載でなく、今の地図の国の形で決める(国境の立場をそろえるため)。
+// 国境や海岸からはみ出さないよう国の形で切り取り、同じ国の中の境目だけを線にする
+const regionOut: Record<string, Uint8Array> = await mapshaper.applyCommands(
+  [
+    "-i regions.json",
+    "-dissolve region copy-fields=name",
+    `-simplify weighted ${DETAIL} keep-shapes`,
+    "-clean",
+    "-o whole.geojson precision=0.001",
+    "-i countries.json name=countries",
+    "-filter Boolean(id)",
+    "-target regions",
+    "-join countries largest-overlap fields=id",
+    "-clip countries",
+    "-innerlines where='A.id === B.id'",
+    "-o lines.geojson precision=0.001",
+  ].join(" "),
+  { "regions.json": JSON.stringify(regionShapes), "countries.json": Buffer.from(out["countries.geojson"]).toString() },
+);
+const regionLines: Feature[] = JSON.parse(Buffer.from(regionOut["lines.geojson"]).toString()).geometries.map((geometry: Feature["geometry"]) => ({ type: "Feature", properties: {}, geometry }));
+const regionLabels = (JSON.parse(Buffer.from(regionOut["whole.geojson"]).toString()) as Collection).features.flatMap(({ properties: p, geometry }) => {
+  if (!p.name || !geometry) return [];
+  const part = partsOf(geometry).toSorted((a, b) => b.area - a.area)[0];
+  if (!part) return [];
+  // 区画の幅が名前と同じくらいになる拡大率から出す。拡大率 z では 1度が 512 * 2^z / 360 px
+  const width = Math.sqrt(part.area) / RAD;
+  const zoom = Math.min(8, Math.max(4, Math.log2((p.name.length * 11 * 360) / (512 * width))));
+  const at = middleOf(part).map((v) => Math.round(v * 1000) / 1000) as LngLat;
+  return [point(at, { name: p.name, zoom: Math.round(zoom * 10) / 10, order: Math.round(zoom * 100) })];
+});
+
 // --- 書き出し ---
 for (const dir of ["public/data", "public/flags", "src/generated"]) {
   await rm(dir, { recursive: true, force: true });
@@ -304,6 +344,7 @@ for (const suffix of ["", "-far"]) {
   const borders = lines.geometries.map((geometry): Feature => ({ type: "Feature", properties: {}, geometry }));
   await writeFile(`public/data/countries${suffix}.geojson`, JSON.stringify(collection([...land.features, ...borders])));
 }
+await writeFile("public/data/regions.geojson", JSON.stringify(collection([...regionLines, ...regionLabels])));
 await writeFile("public/data/country-labels.geojson", JSON.stringify(collection(countryLabels)));
 await writeFile("public/data/places.geojson", JSON.stringify(collection(places)));
 await writeFile("src/generated/countries.json", JSON.stringify(countries, null, 1));

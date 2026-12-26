@@ -6,7 +6,7 @@ import { renderCard } from "./card";
 import { setupSearch } from "./search";
 import countryList from "./generated/countries.json";
 import searchList from "./generated/search.json";
-import { countryLabelLayers, labelLayerZooms, landLayerIds, landSources, mapStyle, placeLayers, selectedLayers, WARMUP } from "./style";
+import { countryLabelLayers, labelLayerZooms, landLayerIds, landSources, mapStyle, placeLayers, REGION_LOAD_ZOOM, regionLayers, regionSource, selectedLayers, WARMUP } from "./style";
 import { mapFont, theme } from "./theme";
 import type { Country, SearchEntry } from "./types";
 
@@ -114,6 +114,15 @@ map.on("style.load", () => {
   }
   map.addImage(WARMUP, new ImageData(1, 1)); // 透明
 });
+
+// 州・都道府県は、初めて拡大したときに取り寄せる
+const loadRegions = () => {
+  if (map.getZoom() < REGION_LOAD_ZOOM || !map.getLayer("land")) return;
+  map.off("zoom", loadRegions);
+  map.addSource("regions", regionSource);
+  for (const { layer, before } of regionLayers) map.addLayer(layer, before);
+};
+map.on("zoom", loadRegions);
 
 // --- 国の選択 ---
 let selected: string | null = null;

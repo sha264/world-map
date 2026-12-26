@@ -7,6 +7,10 @@ export const theme = {
   unclaimed: "#dcd8cd",
   selected: "#f0803c",
   border: "#ffffff",
+  /** 州・都道府県。国境や都市より目立たせない */
+  regionLine: "rgba(43,52,64,0.16)",
+  regionText: "#59616c",
+  regionHalo: "rgba(255,255,255,0.55)",
   countryText: "#2b3440",
   cityText: "#48525e",
   capital: "#d1293d",

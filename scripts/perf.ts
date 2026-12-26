@@ -93,16 +93,19 @@ async function measure(outDir: string) {
     await sleep(5000);
     results["読み込み"] = `引っかかりの合計 ${await run("Math.round(perfLong)")}ms / 落ち着くまで ${await run("Math.round(window.lastLong ?? 0)")}ms / 描く画素 ${await run("(()=>{const c=document.querySelector('canvas');return c.width+'x'+c.height})()")}`;
     const swipe = (dx: number, dy: number) => send("Input.synthesizeScrollGesture", { x: 195, y: 420, xDistance: dx, yDistance: dy, speed: 600, gestureSourceType: "touch", preventFling: false });
-    const pinch = (scaleFactor: number) => send("Input.synthesizePinchGesture", { x: 195, y: 420, scaleFactor, relativeSpeed: 500, gestureSourceType: "touch" });
+    const pinch = (scaleFactor: number) => send("Input.synthesizePinchGesture", { x: 195, y: 300, scaleFactor, relativeSpeed: 500, gestureSourceType: "touch" });
     const tap = (x: number, y: number) => send("Input.synthesizeTapGesture", { x, y, gestureSourceType: "touch" });
     await record("全体を回す", async () => { await swipe(-150, 0); await swipe(150, 40); }, 800);
-    await record("拡大する", async () => { await pinch(3); await pinch(3); }, 1200);
-    await record("拡大して回す", async () => { await swipe(-150, 60); await swipe(150, -120); }, 1000);
-    await record("縮小する", async () => { await pinch(0.35); await pinch(0.35); }, 1000);
     for (const [name, x, y] of [["国をタップ", 150, 380], ["続けて別の国をタップ", 195, 340], ["もう1か国", 130, 330]] as const) {
       await record(name, () => tap(x, y), 1800);
       results[name] += ` (${await run("document.querySelector('#card h1')?.innerText ?? 'なし'")})`;
     }
+    // 直前に中国などを真ん中に寄せてあるので、区画や都市の多い陸地の上で拡大することになる
+    await record("拡大する", async () => { await pinch(3); await pinch(3); }, 1200);
+    await record("拡大して回す", async () => { await swipe(-150, 60); await swipe(150, -120); }, 1000);
+    await record("さらに拡大する", () => pinch(2.2), 1200);
+    await record("さらに拡大して回す", async () => { await swipe(-150, 60); await swipe(150, -120); }, 1000);
+    await record("縮小する", async () => { await pinch(0.35); await pinch(0.35); }, 1000);
     const shot = await send("Page.captureScreenshot", { format: "jpeg", quality: 70 });
     ws.close();
     return { results, shot: shot.data as string };

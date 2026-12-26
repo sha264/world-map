@@ -1,4 +1,4 @@
-import type { ExpressionSpecification, LayerSpecification, StyleSpecification } from "maplibre-gl";
+import type { ExpressionSpecification, GeoJSONSourceSpecification, LayerSpecification, StyleSpecification } from "maplibre-gl";
 import { theme } from "./theme";
 
 const COUNTRY_ZOOMS = [2.3, 2.8, 3.3, 3.9, 4.6];
@@ -188,6 +188,49 @@ function landLayers(suffix: "" | "-far", range: { minzoom?: number; maxzoom?: nu
     },
   ];
 }
+
+/** 州・都道府県の線が出始める拡大率 */
+const REGION_ZOOM = 4;
+/** これより拡大したら州・都道府県を取り寄せる。大きなデータなので、拡大しない人には読み込ませない */
+export const REGION_LOAD_ZOOM = REGION_ZOOM - 0.7;
+export const regionSource: GeoJSONSourceSpecification = { type: "geojson", data: data("regions") };
+/** 線は国境の下、名前は場所取りで都市や国名に負けるように、いちばん下の文字にする */
+export const regionLayers: { layer: LayerSpecification; before: string }[] = [
+  {
+    before: "borders",
+    layer: {
+      id: "region-lines",
+      type: "line",
+      source: "regions",
+      minzoom: REGION_ZOOM,
+      filter: ["==", ["geometry-type"], "LineString"],
+      paint: {
+        "line-color": theme.regionLine,
+        "line-opacity": ["interpolate", ["linear"], ["zoom"], REGION_ZOOM, 0, REGION_ZOOM + 0.6, 1],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 7, 1.1],
+      },
+    },
+  },
+  {
+    before: `city-${CITY_ZOOMS.at(-1)}`,
+    layer: {
+      id: "region-names",
+      type: "symbol",
+      source: "regions",
+      minzoom: REGION_ZOOM + 0.5,
+      filter: ["all", ["==", ["geometry-type"], "Point"], ["<=", ["get", "zoom"], ["zoom"]]],
+      layout: {
+        "text-field": ["get", "name"],
+        "text-font": ["sans-serif"],
+        "text-size": 11,
+        "text-max-width": 7,
+        "text-padding": 4,
+        "symbol-sort-key": ["get", "order"],
+      },
+      paint: { "text-color": textColor(theme.regionText), "text-halo-color": theme.regionHalo, "text-halo-width": 1 },
+    },
+  },
+];
 
 export const mapStyle: StyleSpecification = {
   version: 8,
