@@ -40,6 +40,13 @@ for (const { properties: p } of places) expect(covers(zooms(p.capital ? "CAPITAL
 const holes = await landHoles(readFileSync("public/data/countries.geojson", "utf8"));
 expect(holes.length === 0, `陸地に穴がある: ${holes.map((h) => h[0]).join(" / ")}`);
 
+const seen = new Set<string>();
+for (const { properties: p } of places) {
+  expect(!/[ァ-ヶー](県|郡|地区|州)$/.test(p.name), `${p.name}: 都市名でなく行政区画の名前になっている`);
+  expect(!seen.has(p.id + p.name), `${p.name}: 同じ国に2つある`);
+  seen.add(p.id + p.name);
+}
+
 // 検索: 代表的な入力で、期待する候補が先頭に来るか
 const entries: SearchEntry[] = json("src/generated/search.json");
 expect(entries.length === labels.length + places.length, "検索の候補数が地図の名前の数と合わない");

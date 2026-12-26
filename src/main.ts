@@ -5,13 +5,16 @@ import "./style.css";
 import { renderCard } from "./card";
 import { setupSearch } from "./search";
 import countryList from "./generated/countries.json";
-import { countryLabelLayers, labelLayerZooms, mapStyle, placeLayers } from "./style";
+import searchList from "./generated/search.json";
+import { countryLabelLayers, labelLayerZooms, mapStyle, placeLayers, selectedLayers, selectedPlacesFilter } from "./style";
 import { mapFont, theme } from "./theme";
 import type { Country, SearchEntry } from "./types";
 
 setWorkerUrl(workerUrl);
 
 const countries = new Map((countryList as Country[]).map((c) => [c.id, c]));
+/** その国の、首都以外の都市(人口の多い順) */
+const citiesOf = (id: string) => (searchList as SearchEntry[]).filter((e) => e.kind === "city" && e.id === id);
 const container = document.querySelector<HTMLElement>("#map")!;
 const card = document.querySelector<HTMLElement>("#card")!;
 
@@ -117,6 +120,7 @@ function select(id: string | null) {
   if (id === selected) return;
   if (selected) map.setFeatureState({ source: "countries", id: selected }, { selected: false });
   selected = id;
+  for (const layer of selectedLayers) if (map.getLayer(layer)) map.setFilter(layer, selectedPlacesFilter(id));
   if (!id) {
     card.hidden = true;
     // カードが空けていた分を戻し、地球儀を画面全体の真ん中へ
@@ -124,7 +128,7 @@ function select(id: string | null) {
     return;
   }
   map.setFeatureState({ source: "countries", id }, { selected: true });
-  renderCard(card, countries.get(id)!, () => select(null));
+  renderCard(card, countries.get(id)!, citiesOf(id), { onClose: () => select(null), onCity: visit });
 }
 
 /** 検索で選んだ都市を目立たせる */
@@ -135,7 +139,8 @@ function markCity(entry: SearchEntry | null) {
   });
 }
 
-setupSearch(countries, (entry) => {
+/** 検索の候補やカードの都市名から、その場所へ飛ぶ */
+function visit(entry: SearchEntry) {
   select(entry.id || null);
   if (entry.kind !== "country") markCity(entry);
   cancelCentering();
@@ -148,7 +153,8 @@ setupSearch(countries, (entry) => {
     padding: { bottom: coveredHeight() },
     duration: 1600,
   });
-});
+}
+setupSearch(countries, visit);
 
 interface Hit { id: string; /** 都市や首都をタップしたときの位置 */ city?: [number, number] }
 
@@ -162,7 +168,7 @@ function hitAt({ x, y }: { x: number; y: number }): Hit | null {
     const isCity = f.source === "places" || f.source === "found";
     return { id: f.properties.id, city: isCity && f.geometry.type === "Point" ? (f.geometry.coordinates as [number, number]) : undefined };
   };
-  return pick(around(4), ["found", ...countryLabelLayers, ...placeLayers]) ?? pick([x, y], ["land"]) ?? pick(around(10), ["land"]) ?? null;
+  return pick(around(4), ["found", ...selectedLayers, ...countryLabelLayers, ...placeLayers]) ?? pick([x, y], ["land"]) ?? pick(around(10), ["land"]) ?? null;
 }
 
 map.on("click", (e: MapMouseEvent) => {

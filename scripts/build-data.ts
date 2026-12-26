@@ -10,7 +10,7 @@ import mapshaper from "mapshaper";
 import { landHoles } from "./holes";
 import type { Capital, Country, SearchEntry } from "../src/types";
 import {
-  ALIASES, BELONGS_TO, CAPITALS, CITY_NAME, COUNTRY_NAME, DROP, FAMOUS, MERGE_INTO, NO_CAPITAL, UNCLAIMED, UNINHABITED,
+  ALIASES, BELONGS_TO, CAPITALS, CITY_NAME, COUNTRY_NAME, DROP, DROP_CITIES, FAMOUS, MERGE_INTO, NO_CAPITAL, UNCLAIMED, UNINHABITED,
 } from "./overrides";
 
 const CACHE = ".data-src";
@@ -227,15 +227,37 @@ for (const p of byCode.values()) {
 }
 
 // --- 首都以外の代表的な都市 ---
-for (const c of cities.toSorted((a, b) => b.POP_MAX - a.POP_MAX)) {
-  if (usedCities.has(c)) continue;
-  const famous = FAMOUS.has(cityKey(c));
-  const rank: number = c.SCALERANK;
-  if (!famous && !(rank <= 2 || (rank === 3 && c.POP_MAX > 100_000) || (rank === 4 && c.POP_MAX > 400_000))) continue;
-  const id = idOf(byCode.has(c.ADM0_A3) ? c.ADM0_A3 : [...byCode.values()].find((p) => p.ISO_A2_EH === c.ISO_A2)?.ADM0_A3 ?? "BRT");
+/** 世界的に主要な都市に加え、どの国にもこの数までは人口の多い順に載せる */
+const CITIES_PER_COUNTRY = 5;
+const MIN_POPULATION = 100_000;
+const isMajor = (c: Props) =>
+  FAMOUS.has(cityKey(c)) || c.SCALERANK <= 2 || (c.SCALERANK === 3 && c.POP_MAX > 100_000) || (c.SCALERANK === 4 && c.POP_MAX > 400_000);
+const countryIds = new Set(countries.map((c) => c.id));
+const isoToId = (iso: string) => (countryIds.has(iso.toLowerCase()) ? iso.toLowerCase() : "");
+const cityCountry = (c: Props): string => {
+  const a3 = MERGE_INTO[c.ADM0_A3] ?? c.ADM0_A3;
+  return byCode.has(a3) ? idOf(a3) : isoToId(c.ISO_A2 ?? "");
+};
+// 首都や国そのものと同じ名前の点(元データの重複や、香港・マカオなど)は載せない
+const taken = new Set(countries.flatMap((c) => [c.name, ...c.capitals.map((x) => x.name)].map((n) => c.id + n)));
+const candidates = cities
+  .filter((c) => !usedCities.has(c) && !DROP_CITIES.has(cityKey(c)) && !taken.has(cityCountry(c) + cityName(c)))
+ .toSorted((a, b) => b.POP_MAX - a.POP_MAX);
+const chosen = new Set(candidates.filter(isMajor));
+const perCountry = new Map<string, number>();
+for (const c of chosen) perCountry.set(cityCountry(c), (perCountry.get(cityCountry(c)) ?? 0) + 1);
+for (const c of candidates) {
+  const id = cityCountry(c), count = perCountry.get(id) ?? 0;
+  if (chosen.has(c) || !id || !c.NAME_JA || c.POP_MAX < MIN_POPULATION || count >= CITIES_PER_COUNTRY) continue;
+  chosen.add(c);
+  perCountry.set(id, count + 1);
+}
+for (const c of candidates.filter((c) => chosen.has(c))) {
+  const at: LngLat = [c.LONGITUDE, c.LATITUDE];
+  const id = cityCountry(c), name = cityName(c), rank: number = c.SCALERANK;
   const zoom = rank <= 1 ? 4.2 : rank <= 2 ? 4.8 : rank <= 3 ? 5.4 : 5.9;
-  search.push({ kind: "city", id, name: cityName(c), at: [c.LONGITUDE, c.LATITUDE], zoom, words: cityWords(c) });
-  places.push(point([c.LONGITUDE, c.LATITUDE], { id, name: cityName(c), capital: false, zoom, order: 100 - Math.log10(c.POP_MAX + 1), compact: false }));
+  search.push({ kind: "city", id, name, at, zoom, words: cityWords(c) });
+  places.push(point(at, { id, name, capital: false, zoom, order: 100 - Math.log10(c.POP_MAX + 1), compact: false }));
 }
 
 // --- 国名が都市と重なる国だけ、国名をその都市の真上へ逃がす ---

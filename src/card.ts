@@ -1,4 +1,4 @@
-import type { Country } from "./types";
+import type { Country, SearchEntry } from "./types";
 
 const number = new Intl.NumberFormat("ja-JP");
 
@@ -23,7 +23,9 @@ function row(label: string, ...value: (Node | string)[]) {
   return el("div", "card-row", el("dt", "", label), el("dd", "", ...value));
 }
 
-export function renderCard(card: HTMLElement, country: Country, onClose: () => void) {
+interface Actions { onClose: () => void; onCity: (city: SearchEntry) => void }
+
+export function renderCard(card: HTMLElement, country: Country, cities: SearchEntry[], { onClose, onCity }: Actions) {
   const flag = el("img", "card-flag");
   flag.src = `${import.meta.env.BASE_URL}flags/${country.id}.svg`;
   flag.alt = `${country.name}の旗`;
@@ -41,6 +43,19 @@ export function renderCard(card: HTMLElement, country: Country, onClose: () => v
       country.belongsTo ? "主都" : "首都",
       ...country.capitals.map((c) => el("span", "card-capital", c.name, ...(c.note ? [el("small", "", c.note)] : []))),
     ));
+  }
+
+  if (cities.length) {
+    const list = el("ul", "card-cities");
+    list.tabIndex = 0; // 多い国ではスクロールするので、キーボードでも届くようにする
+    list.ariaLabel = `${country.name}の主要都市`;
+    for (const city of cities) {
+      const button = el("button", "", city.name);
+      button.type = "button";
+      button.addEventListener("click", () => onCity(city));
+      list.append(el("li", "", button));
+    }
+    facts.append(row("主要都市", list));
   }
 
   card.replaceChildren(

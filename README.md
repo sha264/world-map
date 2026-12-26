@@ -12,6 +12,7 @@
 ## 直す場所
 
 - 国名・首都・都市名・帰属の誤り: `scripts/overrides.ts` を直して `npm run data`
+- 主要都市は、世界的に主要な都市に加えて、どの国も人口10万人以上の都市を多い順に5つまで載せる(`scripts/build-data.ts` の `CITIES_PER_COUNTRY`)。載せない都市は `scripts/overrides.ts` の `DROP_CITIES`
 - 国名は国の重心に置き、都市と重なる国だけその都市の真上に置く(`scripts/build-data.ts` が自動で判定)
 - 形の細かさ、都市の数、ラベルが出る拡大率: `scripts/build-data.ts`(拡大率を増減したら `src/style.ts` の `*_ZOOMS` も合わせる)
 - 色: `src/theme.ts`(地図)、`src/style.css`(カードとボタン)

@@ -1,4 +1,4 @@
-import type { ExpressionSpecification, LayerSpecification, StyleSpecification } from "maplibre-gl";
+import type { ExpressionSpecification, FilterSpecification, LayerSpecification, StyleSpecification } from "maplibre-gl";
 import { theme } from "./theme";
 
 const COUNTRY_ZOOMS = [2.3, 2.8, 3.3, 3.9, 4.6];
@@ -16,6 +16,16 @@ export const labelLayerZooms = [...countryLabelLayers, ...placeLayers].map((id) 
 const near = (z: number): ExpressionSpecification => ["<", ["abs", ["-", ["get", "zoom"], z]], 0.01];
 const compact = <T>(yes: T, no: T) => ["case", ["get", "compact"], yes, no] as unknown as ExpressionSpecification;
 
+/** 国名が真上にある都市は下に、それ以外は空いている側に名前を置く */
+const placeAnchors = compact(
+  ["literal", ["top", [0, 0.5]]],
+  ["literal", ["left", [0.6, 0], "right", [-0.6, 0], "top", [0, 0.5], "bottom", [0, -0.5]]],
+);
+
+/** 選んだ国の都市を描く層 */
+export const selectedLayers = ["selected-dots", "selected-names"];
+export const selectedPlacesFilter = (id: string | null): FilterSpecification => ["==", ["get", "id"], id ?? "-"];
+
 function placeLayer(kind: "capital" | "city", z: number): LayerSpecification {
   const isCapital = kind === "capital";
   return {
@@ -30,11 +40,7 @@ function placeLayer(kind: "capital" | "city", z: number): LayerSpecification {
       "text-field": ["get", "name"],
       "text-font": ["sans-serif"],
       "text-size": ["interpolate", ["linear"], ["zoom"], 4, isCapital ? 11.5 : 11, 7, isCapital ? 14 : 13],
-      // 国名が真上にある首都は下に、それ以外は空いている側に名前を置く
-      "text-variable-anchor-offset": compact(
-        ["literal", ["top", [0, 0.5]]],
-        ["literal", ["left", [0.6, 0], "right", [-0.6, 0], "top", [0, 0.5], "bottom", [0, -0.5]]],
-      ),
+      "text-variable-anchor-offset": placeAnchors,
       "text-justify": "auto",
       "text-max-width": 20,
       "text-padding": 2,
@@ -68,6 +74,44 @@ function countryLayer(z: number): LayerSpecification {
     paint: { "text-color": theme.countryText, "text-halo-color": theme.halo, "text-halo-width": 1.6 },
   };
 }
+
+/** 選んだ国の都市の点。拡大率にかかわらず全部出す */
+const selectedDotsLayer: LayerSpecification = {
+  id: "selected-dots",
+  type: "symbol",
+  source: "places",
+  filter: selectedPlacesFilter(null),
+  layout: {
+    "icon-image": ["case", ["get", "capital"], "capital", "city"],
+    "icon-allow-overlap": true,
+    "icon-padding": 0,
+    // 後の点ほど上に描かれるので、首都を最後にする
+    "symbol-sort-key": ["case", ["get", "capital"], 1000, ["get", "order"]],
+  },
+};
+
+/** その名前。点より後に場所を決めるので、ほかの点や名前に重ならないものだけが出る */
+const selectedNamesLayer: LayerSpecification = {
+  id: "selected-names",
+  type: "symbol",
+  source: "places",
+  filter: selectedPlacesFilter(null),
+  layout: {
+    "text-field": ["get", "name"],
+    "text-font": ["sans-serif"],
+    "text-size": ["interpolate", ["linear"], ["zoom"], 2, 11, 7, 14],
+    "text-variable-anchor-offset": placeAnchors,
+    "text-justify": "auto",
+    "text-max-width": 20,
+    "text-padding": 1,
+    "symbol-sort-key": ["case", ["get", "capital"], 0, ["get", "order"]],
+  },
+  paint: {
+    "text-color": ["case", ["get", "capital"], theme.capital, theme.countryText],
+    "text-halo-color": theme.halo,
+    "text-halo-width": 1.6,
+  },
+};
 
 /** 検索で選んだ都市。混んでいても必ず出す */
 const foundLayer: LayerSpecification = {
@@ -133,6 +177,8 @@ export const mapStyle: StyleSpecification = {
     ...CITY_ZOOMS.toReversed().map((z) => placeLayer("city", z)),
     ...CAPITAL_ZOOMS.toReversed().map((z) => placeLayer("capital", z)),
     ...COUNTRY_ZOOMS.toReversed().map(countryLayer),
+    selectedNamesLayer,
+    selectedDotsLayer,
     foundLayer,
   ],
 };

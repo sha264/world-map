@@ -3,7 +3,7 @@
 /** 独立した「国」として出さず、別の国の一部として描く領域(値は合流先) */
 export const MERGE_INTO: Record<string, string> = {
   ESB: "GBR", WSB: "GBR", USG: "CUB", BRI: "BRA", UMI: "USA",
-  IOA: "AUS", CSI: "AUS", ATC: "AUS", CLP: "FRA",
+  SOL: "SOM", IOA: "AUS", CSI: "AUS", ATC: "AUS", CLP: "FRA",
 };
 
 /** 描かない領域(領有が定まらない岩礁) */
@@ -95,11 +95,19 @@ export const CITY_NAME: Record<string, string> = {
   "Laayoune/MAR": "ラーユーン", "Panama City/PAN": "パナマシティ", "Kuwait City/KWT": "クウェートシティ",
   "Luxembourg/LUX": "ルクセンブルク", "Djibouti/DJI": "ジブチ", "San Marino/SMR": "サンマリノ",
   "Niamey/NER": "ニアメ", "Shache/CHN": "ヤルカンド", "Zanzibar/TZA": "ザンジバル",
+  "Zhongli/TWN": "中壢", "Ras al Khaymah/ARE": "ラアス・アル＝ハイマ", "Sonsonate/SLV": "ソンソナテ", "Hawalli/KWT": "ハワリ",
+  "Louangphrabang/LAO": "ルアンパバーン", "Pakxe/LAO": "パクセー", "Pedro Juan Caballero/PRY": "ペドロ・フアン・カバリェロ",
+  "Ubon Ratchathani/THA": "ウボンラーチャターニー", "Dubbo/AUS": "ダボ",
   "Bir Lehlou/SAH": "ビル・ラルフー", "Honiara/SLB": "ホニアラ", "Tarakan/IDN": "タラカン",
 };
 
 /** 人口規模にかかわらず載せる、よく知られた都市 */
 export const FAMOUS = new Set(["Venice/ITA", "Florence/ITA", "Geneva/CHE", "Cusco/PER", "Edinburgh/GBR", "Bergen/NOR", "Honolulu/USA", "Anchorage/USA", "Cairns/AUS", "Darwin/AUS", "Hobart/AUS", "Naha/JPN", "Nagasaki/JPN", "Kōbe/JPN", "Yokohama/JPN", "Nagano/JPN", "Siem Reap/KHM", "Zanzibar/TZA", "Marrakesh/MAR", "Timbuktu/MLI", "Lhasa/CHN", "Luxor/EGY", "Salzburg/AUT", "Reykjavík/ISL"]);
+
+/** 載せない都市。別の市に合併した・元データの位置や国が誤っている・人口が実際より大きすぎるもの */
+export const DROP_CITIES = new Set([
+  "Manukau/NZL", "Waitakere/NZL", "North Shore/NZL", "Bærum/NOR", "Saint-Louis/MRT", "Santa Ana/BOL",
+]);
 
 /** 検索用の読み・別名。国は ISO コード、都市は「英名/国コード」 */
 export const ALIASES: Record<string, string[]> = {
