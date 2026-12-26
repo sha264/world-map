@@ -119,6 +119,8 @@ function select(id: string | null) {
   selected = id;
   if (!id) {
     card.hidden = true;
+    // カードが空けていた分を戻し、地球儀を画面全体の真ん中へ
+    if (map.getPadding().bottom) map.easeTo({ padding: { bottom: 0 }, duration: 400 });
     return;
   }
   map.setFeatureState({ source: "countries", id }, { selected: true });
@@ -143,7 +145,7 @@ setupSearch(countries, (entry) => {
   map.flyTo({
     center: isCountry ? country.center : entry.at,
     zoom: isCountry ? Math.min(Math.max(countryFitZoom(country), visible), visible + 1.5) : visible + 0.4,
-    offset: [0, -coveredHeight() / 2],
+    padding: { bottom: coveredHeight() },
     duration: 1600,
   });
 });
@@ -186,7 +188,7 @@ function centerOn({ id, city }: Hit) {
   // 見た目の大きさを保ったまま緯度が変わると、拡大率の数値は変わる
   const sameSize = map.getZoom() + Math.log2(cos(center[1]) / cos(map.getCenter().lat));
   const zoom = city ? sameSize : Math.min(sameSize, countryFitZoom(country));
-  map.easeTo({ center, zoom, offset: [0, -coveredHeight() / 2], duration: 700 });
+  map.easeTo({ center, zoom, padding: { bottom: coveredHeight() }, duration: 700 });
 }
 
 map.on("mousemove", (e) => {
@@ -197,7 +199,7 @@ map.on("mousemove", (e) => {
 const on = (id: string, action: () => void) => document.getElementById(id)!.addEventListener("click", action);
 on("zoom-in", () => map.easeTo({ zoom: map.getZoom() + 1, duration: 450 }));
 on("zoom-out", () => map.easeTo({ zoom: map.getZoom() - 1, duration: 450 }));
-on("home", () => map.flyTo({ center: HOME, zoom: fitZoom(HOME[1]), duration: 1200 }));
+on("home", () => map.flyTo({ center: HOME, zoom: fitZoom(HOME[1]), padding: { bottom: coveredHeight() }, duration: 1200 }));
 addEventListener("keydown", (e) => e.key === "Escape" && select(null));
 map.on("resize", () => map.getLayer("land") && fitToScreen());
 
