@@ -1,0 +1,26 @@
+{
+  "name": "world-map",
+  "version": "1.0.0",
+  "description": "回して拡大できるシンプルな地球儀",
+  "scripts": {
+    "dev": "vite",
+    "data": "tsx scripts/build-data.ts",
+    "check": "tsc --noEmit && tsx scripts/check-data.ts",
+    "build": "npm run check && vite build",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "dependencies": {
+    "maplibre-gl": "^6.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "flag-icons": "^7.10.0",
+    "mapshaper": "^0.8.32",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "world-countries": "^5.1.0"
+  },
+  "private": true
+}

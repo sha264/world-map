@@ -1,0 +1,30 @@
+# 世界地図
+
+回して拡大できるシンプルな地球儀。Vite + TypeScript + MapLibre GL JS。
+
+| コマンド | すること |
+| --- | --- |
+| `npm install` | 準備(最初の1回) |
+| `npm run dev` | 開発用に起動 |
+| `npm run build` | 型とデータを確認し、公開用の `dist/` を作る |
+| `npm run data -- --refresh` | 地図・人口を取り直して作り直す |
+
+## 直す場所
+
+- 国名・首都・都市名・帰属の誤り: `scripts/overrides.ts` を直して `npm run data`
+- 形の細かさ、都市の数、ラベルが出る拡大率: `scripts/build-data.ts`(拡大率を増減したら `src/style.ts` の `*_ZOOMS` も合わせる)
+- 色: `src/theme.ts`(地図)、`src/style.css`(カードとボタン)
+- 操作: `src/main.ts`、検索: `src/search.ts`(表記ゆれは `src/search-match.ts`、読み・別名は `scripts/overrides.ts` の `ALIASES`)
+
+`public/data` `public/flags` `src/generated` は自動生成。手で直さない。
+
+## データの出どころ
+
+- 国の形・都市: Natural Earth(パブリックドメイン)。国境は日本政府の立場に沿った版
+- 人口: 世界銀行の最新値。ない地域は Natural Earth の推計値(年はカードに表示)
+- 国旗: flag-icons(MIT)
+
+## 公開
+
+`main` に入ると `.github/workflows/pages.yml` が確認・ビルドし、GitHub Pages に公開する。確認に落ちたら公開されない。プルリクエストでは確認とビルドだけを行う。
+最初の1回だけ、リポジトリの Settings → Pages → Source を「GitHub Actions」にする。

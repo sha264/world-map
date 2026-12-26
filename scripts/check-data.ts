@@ -1,0 +1,52 @@
+/** 生成データの抜け・食い違いを見つける。npm run check / npm run build で走る */
+import { existsSync, readFileSync } from "node:fs";
+import worldCountries from "world-countries";
+import { searchEntries } from "../src/search-match";
+import type { Country, SearchEntry } from "../src/types";
+
+const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));
+const countries: Country[] = json("src/generated/countries.json");
+const ids = new Set(countries.map((c) => c.id));
+const shapeIds = new Set<string>(json("public/data/countries.geojson").features.map((f: any) => f.properties.id));
+const labels = json("public/data/country-labels.geojson").features;
+const places = json("public/data/places.geojson").features;
+const errors: string[] = [];
+const expect = (ok: unknown, message: string) => { if (!ok) errors.push(message); };
+
+const noCapital = new Set(["aq", "tf", "hm", "io", "gs", "hk", "mo"]);
+expect(ids.size === countries.length, "国コードが重複している");
+for (const c of countries) {
+  expect(shapeIds.has(c.id), `${c.name}: 地図の形がない`);
+  expect(existsSync(`public/flags/${c.id}.svg`), `${c.name}: 国旗がない`);
+  expect(c.capitals.length > 0 || noCapital.has(c.id), `${c.name}: 首都がない`);
+  expect(c.population === null || c.population > 0, `${c.name}: 人口がおかしい`);
+  expect(c.center?.every(Number.isFinite) && c.radius >= 0 && c.radius < 60, `${c.name}: 中心か広がりがおかしい(${c.center} / ${c.radius})`);
+}
+for (const id of shapeIds) expect(id === "" || ids.has(id), `${id}: 形はあるが国の情報がない`);
+for (const w of worldCountries) if (w.unMember) expect(ids.has(w.cca2.toLowerCase()), `国連加盟国 ${w.name.common} がない`);
+expect(labels.length === countries.length, "国名ラベルの数が国の数と合わない");
+for (const p of [...labels, ...places]) {
+  expect(/[\u3040-\u30ff\u4e00-\u9fff]/.test(p.properties.name), `${p.properties.name}: 日本語名でない`);
+}
+
+// ラベルの拡大率は style.ts の層と一致していないと表示されない
+const style = readFileSync("src/style.ts", "utf8");
+const zooms = (name: string) => JSON.parse(style.match(new RegExp(`${name}_ZOOMS = (\\[.*?\\])`))![1]) as number[];
+const covers = (list: number[], z: number) => list.some((v) => Math.abs(v - z) < 0.01);
+for (const { properties: p } of labels) expect(covers(zooms("COUNTRY"), p.zoom), `${p.name}: 拡大率 ${p.zoom} の層がない`);
+for (const { properties: p } of places) expect(covers(zooms(p.capital ? "CAPITAL" : "CITY"), p.zoom), `${p.name}: 拡大率 ${p.zoom} の層がない`);
+
+// 検索: 代表的な入力で、期待する候補が先頭に来るか
+const entries: SearchEntry[] = json("src/generated/search.json");
+expect(entries.length === labels.length + places.length, "検索の候補数が地図の名前の数と合わない");
+for (const [query, name] of [
+  ["日本", "日本"], ["にほん", "日本"], ["japan", "日本"], ["ふらんす", "フランス"], ["べとなむ", "ベトナム"], 
+  ["とうきょう", "東京"], ["TOKYO", "東京"], ["sao paulo", "サンパウロ"], ["ニューヨーク", "ニューヨーク"], ["うぃーん", "ウィーン"],
+  ["べねつぃあ", "ヴェネツィア"], ["イギリス", "イギリス"], ["べにす", "ヴェネツィア"], ["osaka", "大阪"], ["ギニア", "ギニア"],
+] as const) {
+  const top = searchEntries(entries, query)[0]?.name;
+  expect(top === name, `検索「${query}」の先頭が ${top}(期待: ${name})`);
+}
+
+if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
+console.log(`データ確認OK(国・地域 ${countries.length}、都市 ${places.length})`);

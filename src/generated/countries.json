@@ -1,0 +1,4076 @@
+[
+ {
+  "id": "id",
+  "name": "インドネシア",
+  "nameEn": "Indonesia",
+  "population": 285721236,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ジャカルタ"
+   }
+  ],
+  "center": [
+   117.14,
+   -1.47
+  ],
+  "radius": 24.92
+ },
+ {
+  "id": "my",
+  "name": "マレーシア",
+  "nameEn": "Malaysia",
+  "population": 35977838,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "クアラルンプール"
+   }
+  ],
+  "center": [
+   109.71,
+   3.8
+  ],
+  "radius": 9.93
+ },
+ {
+  "id": "cl",
+  "name": "チリ",
+  "nameEn": "Chile",
+  "population": 19859921,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "サンティアゴ"
+   }
+  ],
+  "center": [
+   -71.27,
+   -35.61
+  ],
+  "radius": 18.26
+ },
+ {
+  "id": "bo",
+  "name": "ボリビア",
+  "nameEn": "Bolivia",
+  "population": 12581843,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "スクレ",
+    "note": "憲法上"
+   },
+   {
+    "name": "ラパス",
+    "note": "政府所在地"
+   }
+  ],
+  "center": [
+   -64.69,
+   -16.71
+  ],
+  "radius": 7.46
+ },
+ {
+  "id": "pe",
+  "name": "ペルー",
+  "nameEn": "Peru",
+  "population": 34576665,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "リマ"
+   }
+  ],
+  "center": [
+   -74.38,
+   -9.15
+  ],
+  "radius": 10.05
+ },
+ {
+  "id": "ar",
+  "name": "アルゼンチン",
+  "nameEn": "Argentina",
+  "population": 45851378,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ブエノスアイレス"
+   }
+  ],
+  "center": [
+   -65.15,
+   -35.18
+  ],
+  "radius": 17.49
+ },
+ {
+  "id": "cy",
+  "name": "キプロス",
+  "nameEn": "Cyprus",
+  "population": 1370754,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ニコシア"
+   }
+  ],
+  "center": [
+   33.22,
+   35.05
+  ],
+  "radius": 1.25
+ },
+ {
+  "id": "in",
+  "name": "インド",
+  "nameEn": "India",
+  "population": 1463865525,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ニューデリー"
+   }
+  ],
+  "center": [
+   79.57,
+   22.92
+  ],
+  "radius": 16.84
+ },
+ {
+  "id": "cn",
+  "name": "中国",
+  "nameEn": "China",
+  "population": 1406585000,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "北京"
+   }
+  ],
+  "center": [
+   103.81,
+   36.61
+  ],
+  "radius": 25.36
+ },
+ {
+  "id": "il",
+  "name": "イスラエル",
+  "nameEn": "Israel",
+  "population": 10122800,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "エルサレム",
+    "note": "国際的には未承認"
+   }
+  ],
+  "center": [
+   34.95,
+   31.35
+  ],
+  "radius": 1.97
+ },
+ {
+  "id": "ps",
+  "name": "パレスチナ",
+  "nameEn": "Palestine",
+  "population": 5413596,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ラマッラー",
+    "note": "政府所在地"
+   }
+  ],
+  "center": [
+   35.25,
+   31.95
+  ],
+  "radius": 0.66
+ },
+ {
+  "id": "lb",
+  "name": "レバノン",
+  "nameEn": "Lebanon",
+  "population": 5849421,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ベイルート"
+   }
+  ],
+  "center": [
+   35.87,
+   33.92
+  ],
+  "radius": 1.05
+ },
+ {
+  "id": "et",
+  "name": "エチオピア",
+  "nameEn": "Ethiopia",
+  "population": 135472051,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "アディスアベバ"
+   }
+  ],
+  "center": [
+   39.6,
+   8.62
+  ],
+  "radius": 8.31
+ },
+ {
+  "id": "ss",
+  "name": "南スーダン",
+  "nameEn": "S. Sudan",
+  "population": 12188788,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ジュバ"
+   }
+  ],
+  "center": [
+   30.3,
+   7.28
+  ],
+  "radius": 6.23
+ },
+ {
+  "id": "so",
+  "name": "ソマリア",
+  "nameEn": "Somalia",
+  "population": 19654739,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "モガディシュ"
+   }
+  ],
+  "center": [
+   45.85,
+   6.06
+  ],
+  "radius": 8.88
+ },
+ {
+  "id": "mw",
+  "name": "マラウイ",
+  "nameEn": "Malawi",
+  "population": 22216120,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "リロングウェ"
+   }
+  ],
+  "center": [
+   34.29,
+   -13.22
+  ],
+  "radius": 4.04
+ },
+ {
+  "id": "tz",
+  "name": "タンザニア",
+  "nameEn": "Tanzania",
+  "population": 70545865,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ドドマ"
+   }
+  ],
+  "center": [
+   34.8,
+   -6.28
+  ],
+  "radius": 6.98
+ },
+ {
+  "id": "sy",
+  "name": "シリア",
+  "nameEn": "Syria",
+  "population": 25731836,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ダマスカス"
+   }
+  ],
+  "center": [
+   38.5,
+   35.02
+  ],
+  "radius": 3.81
+ },
+ {
+  "id": "fr",
+  "name": "フランス",
+  "nameEn": "France",
+  "population": 68997455,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "パリ"
+   }
+  ],
+  "center": [
+   2.45,
+   46.62
+  ],
+  "radius": 5.22
+ },
+ {
+  "id": "sr",
+  "name": "スリナム",
+  "nameEn": "Suriname",
+  "population": 639850,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "パラマリボ"
+   }
+  ],
+  "center": [
+   -55.91,
+   4.13
+  ],
+  "radius": 2.53
+ },
+ {
+  "id": "gy",
+  "name": "ガイアナ",
+  "nameEn": "Guyana",
+  "population": 835986,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ジョージタウン"
+   }
+  ],
+  "center": [
+   -58.98,
+   4.8
+  ],
+  "radius": 3.9
+ },
+ {
+  "id": "kr",
+  "name": "韓国",
+  "nameEn": "Republic of Korea",
+  "population": 51684564,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ソウル"
+   }
+  ],
+  "center": [
+   127.86,
+   36.45
+  ],
+  "radius": 2.39
+ },
+ {
+  "id": "kp",
+  "name": "北朝鮮",
+  "nameEn": "Dem. Rep. Korea",
+  "population": 26571036,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "平壌"
+   }
+  ],
+  "center": [
+   127.18,
+   40.15
+  ],
+  "radius": 3.59
+ },
+ {
+  "id": "eh",
+  "name": "西サハラ",
+  "nameEn": "W. Sahara",
+  "population": 603253,
+  "populationYear": 2017,
+  "capitals": [
+   {
+    "name": "ラーユーン"
+   }
+  ],
+  "center": [
+   -13.14,
+   24.66
+  ],
+  "radius": 5.31
+ },
+ {
+  "id": "cr",
+  "name": "コスタリカ",
+  "nameEn": "Costa Rica",
+  "population": 5152950,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "サンホセ"
+   }
+  ],
+  "center": [
+   -84.19,
+   9.98
+  ],
+  "radius": 2.32
+ },
+ {
+  "id": "ni",
+  "name": "ニカラグア",
+  "nameEn": "Nicaragua",
+  "population": 7007502,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "マナグア"
+   }
+  ],
+  "center": [
+   -85.04,
+   12.84
+  ],
+  "radius": 2.84
+ },
+ {
+  "id": "cg",
+  "name": "コンゴ共和国",
+  "nameEn": "Republic of the Congo",
+  "population": 6484437,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ブラザヴィル"
+   }
+  ],
+  "center": [
+   15.22,
+   -0.84
+  ],
+  "radius": 5.52
+ },
+ {
+  "id": "cd",
+  "name": "コンゴ民主共和国",
+  "nameEn": "Democratic Republic of the Congo",
+  "population": 112832473,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "キンシャサ"
+   }
+  ],
+  "center": [
+   23.64,
+   -2.88
+  ],
+  "radius": 12.17
+ },
+ {
+  "id": "bt",
+  "name": "ブータン",
+  "nameEn": "Bhutan",
+  "population": 796682,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ティンプー"
+   }
+  ],
+  "center": [
+   90.41,
+   27.42
+  ],
+  "radius": 1.57
+ },
+ {
+  "id": "ua",
+  "name": "ウクライナ",
+  "nameEn": "Ukraine",
+  "population": 38980376,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "キーウ"
+   }
+  ],
+  "center": [
+   31.39,
+   49
+  ],
+  "radius": 6.13
+ },
+ {
+  "id": "by",
+  "name": "ベラルーシ",
+  "nameEn": "Belarus",
+  "population": 9082690,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ミンスク"
+   }
+  ],
+  "center": [
+   28.03,
+   53.53
+  ],
+  "radius": 3.36
+ },
+ {
+  "id": "na",
+  "name": "ナミビア",
+  "nameEn": "Namibia",
+  "population": 3092816,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ウィントフック"
+   }
+  ],
+  "center": [
+   17.21,
+   -22.13
+  ],
+  "radius": 8.72
+ },
+ {
+  "id": "za",
+  "name": "南アフリカ",
+  "nameEn": "South Africa",
+  "population": 64747319,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "プレトリア",
+    "note": "行政"
+   },
+   {
+    "name": "ケープタウン",
+    "note": "立法"
+   },
+   {
+    "name": "ブルームフォンテーン",
+    "note": "司法"
+   }
+  ],
+  "center": [
+   25.16,
+   -29.01
+  ],
+  "radius": 8.61
+ },
+ {
+  "id": "mf",
+  "name": "サン・マルタン",
+  "nameEn": "Saint-Martin",
+  "belongsTo": "フランス領",
+  "population": 24941,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "マリゴ"
+   }
+  ],
+  "center": [
+   -63.05,
+   18.07
+  ],
+  "radius": 0.06
+ },
+ {
+  "id": "sx",
+  "name": "シント・マールテン",
+  "nameEn": "Sint Maarten",
+  "belongsTo": "オランダ王国の構成国",
+  "population": 43923,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "フィリップスブルフ"
+   }
+  ],
+  "center": [
+   -63.07,
+   18.04
+  ],
+  "radius": 0.05
+ },
+ {
+  "id": "om",
+  "name": "オマーン",
+  "nameEn": "Oman",
+  "population": 5494691,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "マスカット"
+   }
+  ],
+  "center": [
+   56.09,
+   20.57
+  ],
+  "radius": 4.85
+ },
+ {
+  "id": "uz",
+  "name": "ウズベキスタン",
+  "nameEn": "Uzbekistan",
+  "population": 37053428,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "タシュケント"
+   }
+  ],
+  "center": [
+   63.13,
+   41.76
+  ],
+  "radius": 7.56
+ },
+ {
+  "id": "kz",
+  "name": "カザフスタン",
+  "nameEn": "Kazakhstan",
+  "population": 20843754,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "アスタナ"
+   }
+  ],
+  "center": [
+   67.29,
+   48.16
+  ],
+  "radius": 13.81
+ },
+ {
+  "id": "tj",
+  "name": "タジキスタン",
+  "nameEn": "Tajikistan",
+  "population": 10786734,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ドゥシャンベ"
+   }
+  ],
+  "center": [
+   71.02,
+   38.53
+  ],
+  "radius": 3.46
+ },
+ {
+  "id": "lt",
+  "name": "リトアニア",
+  "nameEn": "Lithuania",
+  "population": 2889128,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ヴィリニュス"
+   }
+  ],
+  "center": [
+   23.89,
+   55.33
+  ],
+  "radius": 1.77
+ },
+ {
+  "id": "br",
+  "name": "ブラジル",
+  "nameEn": "Brazil",
+  "population": 212812405,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ブラジリア"
+   }
+  ],
+  "center": [
+   -53.11,
+   -10.84
+  ],
+  "radius": 22.91
+ },
+ {
+  "id": "uy",
+  "name": "ウルグアイ",
+  "nameEn": "Uruguay",
+  "population": 3384688,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "モンテビデオ"
+   }
+  ],
+  "center": [
+   -56.01,
+   -32.8
+  ],
+  "radius": 2.95
+ },
+ {
+  "id": "mn",
+  "name": "モンゴル",
+  "nameEn": "Mongolia",
+  "population": 3572835,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ウランバートル"
+   }
+  ],
+  "center": [
+   103.06,
+   46.83
+  ],
+  "radius": 11.52
+ },
+ {
+  "id": "ru",
+  "name": "ロシア",
+  "nameEn": "Russia",
+  "population": 143513328,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "モスクワ"
+   }
+  ],
+  "center": [
+   99.08,
+   61.67
+  ],
+  "radius": 38.85
+ },
+ {
+  "id": "cz",
+  "name": "チェコ",
+  "nameEn": "Czechia",
+  "population": 10912670,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "プラハ"
+   }
+  ],
+  "center": [
+   15.31,
+   49.73
+  ],
+  "radius": 2.29
+ },
+ {
+  "id": "de",
+  "name": "ドイツ",
+  "nameEn": "Germany",
+  "population": 83522129,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ベルリン"
+   }
+  ],
+  "center": [
+   10.37,
+   51.09
+  ],
+  "radius": 4
+ },
+ {
+  "id": "ee",
+  "name": "エストニア",
+  "nameEn": "Estonia",
+  "population": 1365370,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "タリン"
+   }
+  ],
+  "center": [
+   25.83,
+   58.69
+  ],
+  "radius": 1.41
+ },
+ {
+  "id": "lv",
+  "name": "ラトビア",
+  "nameEn": "Latvia",
+  "population": 1852831,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "リガ"
+   }
+  ],
+  "center": [
+   24.91,
+   56.85
+  ],
+  "radius": 2.27
+ },
+ {
+  "id": "no",
+  "name": "ノルウェー",
+  "nameEn": "Norway",
+  "population": 5610870,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "オスロ"
+   }
+  ],
+  "center": [
+   14.04,
+   64.28
+  ],
+  "radius": 8.89
+ },
+ {
+  "id": "se",
+  "name": "スウェーデン",
+  "nameEn": "Sweden",
+  "population": 10596620,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ストックホルム"
+   }
+  ],
+  "center": [
+   16.75,
+   62.84
+  ],
+  "radius": 7.68
+ },
+ {
+  "id": "fi",
+  "name": "フィンランド",
+  "nameEn": "Finland",
+  "population": 5644426,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ヘルシンキ"
+   }
+  ],
+  "center": [
+   26.29,
+   64.51
+  ],
+  "radius": 5.6
+ },
+ {
+  "id": "vn",
+  "name": "ベトナム",
+  "nameEn": "Vietnam",
+  "population": 101598527,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ハノイ"
+   }
+  ],
+  "center": [
+   106.3,
+   16.65
+  ],
+  "radius": 8.2
+ },
+ {
+  "id": "kh",
+  "name": "カンボジア",
+  "nameEn": "Cambodia",
+  "population": 17847982,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "プノンペン"
+   }
+  ],
+  "center": [
+   104.9,
+   12.72
+  ],
+  "radius": 3.23
+ },
+ {
+  "id": "lu",
+  "name": "ルクセンブルク",
+  "nameEn": "Luxembourg",
+  "population": 686466,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ルクセンブルク"
+   }
+  ],
+  "center": [
+   6.08,
+   49.77
+  ],
+  "radius": 0.41
+ },
+ {
+  "id": "ae",
+  "name": "アラブ首長国連邦",
+  "nameEn": "United Arab Emirates",
+  "population": 11513149,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "アブダビ"
+   }
+  ],
+  "center": [
+   54.32,
+   23.91
+  ],
+  "radius": 2.7
+ },
+ {
+  "id": "be",
+  "name": "ベルギー",
+  "nameEn": "Belgium",
+  "population": 11919402,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ブリュッセル"
+   }
+  ],
+  "center": [
+   4.64,
+   50.64
+  ],
+  "radius": 1.41
+ },
+ {
+  "id": "ge",
+  "name": "ジョージア",
+  "nameEn": "Georgia",
+  "population": 3935766,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "トビリシ"
+   }
+  ],
+  "center": [
+   43.5,
+   42.17
+  ],
+  "radius": 2.87
+ },
+ {
+  "id": "mk",
+  "name": "北マケドニア",
+  "nameEn": "North Macedonia",
+  "population": 1820509,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "スコピエ"
+   }
+  ],
+  "center": [
+   21.69,
+   41.59
+  ],
+  "radius": 1
+ },
+ {
+  "id": "al",
+  "name": "アルバニア",
+  "nameEn": "Albania",
+  "population": 2349622,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ティラナ"
+   }
+  ],
+  "center": [
+   20.06,
+   41.14
+  ],
+  "radius": 1.5
+ },
+ {
+  "id": "az",
+  "name": "アゼルバイジャン",
+  "nameEn": "Azerbaijan",
+  "population": 10243620,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "バクー"
+   }
+  ],
+  "center": [
+   47.66,
+   40.35
+  ],
+  "radius": 2.22
+ },
+ {
+  "id": "xk",
+  "name": "コソボ",
+  "nameEn": "Kosovo",
+  "population": 1794248,
+  "populationYear": 2019,
+  "capitals": [
+   {
+    "name": "プリシュティナ"
+   }
+  ],
+  "center": [
+   20.88,
+   42.57
+  ],
+  "radius": 0.74
+ },
+ {
+  "id": "tr",
+  "name": "トルコ",
+  "nameEn": "Turkey",
+  "population": 85878556,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "アンカラ"
+   }
+  ],
+  "center": [
+   35.42,
+   38.99
+  ],
+  "radius": 7.58
+ },
+ {
+  "id": "es",
+  "name": "スペイン",
+  "nameEn": "Spain",
+  "population": 49359198,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "マドリード"
+   }
+  ],
+  "center": [
+   -3.57,
+   40.39
+  ],
+  "radius": 5.51
+ },
+ {
+  "id": "ma",
+  "name": "モロッコ",
+  "nameEn": "Morocco",
+  "population": 38430770,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ラバト"
+   }
+  ],
+  "center": [
+   -6.3,
+   31.84
+  ],
+  "radius": 7.29
+ },
+ {
+  "id": "la",
+  "name": "ラオス",
+  "nameEn": "Laos",
+  "population": 7873046,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ヴィエンチャン"
+   }
+  ],
+  "center": [
+   103.73,
+   18.51
+  ],
+  "radius": 5.31
+ },
+ {
+  "id": "kg",
+  "name": "キルギス",
+  "nameEn": "Kyrgyzstan",
+  "population": 7343064,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ビシュケク"
+   }
+  ],
+  "center": [
+   74.53,
+   41.46
+  ],
+  "radius": 4.42
+ },
+ {
+  "id": "am",
+  "name": "アルメニア",
+  "nameEn": "Armenia",
+  "population": 3086600,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "エレバン"
+   }
+  ],
+  "center": [
+   44.94,
+   40.28
+  ],
+  "radius": 1.85
+ },
+ {
+  "id": "dk",
+  "name": "デンマーク",
+  "nameEn": "Denmark",
+  "population": 6009169,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "コペンハーゲン"
+   }
+  ],
+  "center": [
+   9.92,
+   56.09
+  ],
+  "radius": 1.82
+ },
+ {
+  "id": "ly",
+  "name": "リビア",
+  "nameEn": "Libya",
+  "population": 7458555,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "トリポリ"
+   }
+  ],
+  "center": [
+   18.01,
+   27.03
+  ],
+  "radius": 9.5
+ },
+ {
+  "id": "tn",
+  "name": "チュニジア",
+  "nameEn": "Tunisia",
+  "population": 12348573,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "チュニス"
+   }
+  ],
+  "center": [
+   9.55,
+   34.12
+  ],
+  "radius": 3.89
+ },
+ {
+  "id": "ro",
+  "name": "ルーマニア",
+  "nameEn": "Romania",
+  "population": 19042237,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ブカレスト"
+   }
+  ],
+  "center": [
+   24.97,
+   45.85
+  ],
+  "radius": 3.41
+ },
+ {
+  "id": "hu",
+  "name": "ハンガリー",
+  "nameEn": "Hungary",
+  "population": 9513965,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ブダペスト"
+   }
+  ],
+  "center": [
+   19.4,
+   47.16
+  ],
+  "radius": 2.49
+ },
+ {
+  "id": "sk",
+  "name": "スロバキア",
+  "nameEn": "Slovakia",
+  "population": 5414429,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ブラチスラヴァ"
+   }
+  ],
+  "center": [
+   19.48,
+   48.71
+  ],
+  "radius": 2.04
+ },
+ {
+  "id": "pl",
+  "name": "ポーランド",
+  "nameEn": "Poland",
+  "population": 36415130,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ワルシャワ"
+   }
+  ],
+  "center": [
+   19.39,
+   52.13
+  ],
+  "radius": 3.74
+ },
+ {
+  "id": "ie",
+  "name": "アイルランド",
+  "nameEn": "Ireland",
+  "population": 5475422,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ダブリン"
+   }
+  ],
+  "center": [
+   -8.14,
+   53.17
+  ],
+  "radius": 2.25
+ },
+ {
+  "id": "gb",
+  "name": "イギリス",
+  "nameEn": "United Kingdom",
+  "population": 69502000,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ロンドン"
+   }
+  ],
+  "center": [
+   -2.52,
+   53.96
+  ],
+  "radius": 4.87
+ },
+ {
+  "id": "gr",
+  "name": "ギリシャ",
+  "nameEn": "Greece",
+  "population": 10369461,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "アテネ"
+   }
+  ],
+  "center": [
+   22.59,
+   39.48
+  ],
+  "radius": 3.71
+ },
+ {
+  "id": "zm",
+  "name": "ザンビア",
+  "nameEn": "Zambia",
+  "population": 21913874,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ルサカ"
+   }
+  ],
+  "center": [
+   27.78,
+   -13.46
+  ],
+  "radius": 6.55
+ },
+ {
+  "id": "sl",
+  "name": "シエラレオネ",
+  "nameEn": "Sierra Leone",
+  "population": 8819794,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "フリータウン"
+   }
+  ],
+  "center": [
+   -11.79,
+   8.57
+  ],
+  "radius": 1.68
+ },
+ {
+  "id": "gn",
+  "name": "ギニア",
+  "nameEn": "Guinea",
+  "population": 15099727,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "コナクリ"
+   }
+  ],
+  "center": [
+   -10.95,
+   10.44
+  ],
+  "radius": 4.08
+ },
+ {
+  "id": "lr",
+  "name": "リベリア",
+  "nameEn": "Liberia",
+  "population": 5731206,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "モンロビア"
+   }
+  ],
+  "center": [
+   -9.32,
+   6.45
+  ],
+  "radius": 2.75
+ },
+ {
+  "id": "cf",
+  "name": "中央アフリカ共和国",
+  "nameEn": "Central African Rep.",
+  "population": 5513282,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "バンギ"
+   }
+  ],
+  "center": [
+   20.46,
+   6.57
+  ],
+  "radius": 7.1
+ },
+ {
+  "id": "sd",
+  "name": "スーダン",
+  "nameEn": "Sudan",
+  "population": 51662147,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ハルツーム"
+   }
+  ],
+  "center": [
+   29.94,
+   16.02
+  ],
+  "radius": 9.64
+ },
+ {
+  "id": "dj",
+  "name": "ジブチ",
+  "nameEn": "Djibouti",
+  "population": 1184076,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ジブチ"
+   }
+  ],
+  "center": [
+   42.57,
+   11.75
+  ],
+  "radius": 1.1
+ },
+ {
+  "id": "er",
+  "name": "エリトリア",
+  "nameEn": "Eritrea",
+  "population": 3607003,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "アスマラ"
+   }
+  ],
+  "center": [
+   38.84,
+   15.36
+  ],
+  "radius": 4.92
+ },
+ {
+  "id": "at",
+  "name": "オーストリア",
+  "nameEn": "Austria",
+  "population": 9206585,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ウィーン"
+   }
+  ],
+  "center": [
+   14.13,
+   47.59
+  ],
+  "radius": 3.13
+ },
+ {
+  "id": "iq",
+  "name": "イラク",
+  "nameEn": "Iraq",
+  "population": 47020774,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "バグダード"
+   }
+  ],
+  "center": [
+   43.75,
+   33.04
+  ],
+  "radius": 5.11
+ },
+ {
+  "id": "it",
+  "name": "イタリア",
+  "nameEn": "Italy",
+  "population": 58943146,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ローマ"
+   }
+  ],
+  "center": [
+   12.15,
+   43.52
+  ],
+  "radius": 6.32
+ },
+ {
+  "id": "ch",
+  "name": "スイス",
+  "nameEn": "Switzerland",
+  "population": 9087659,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ベルン"
+   }
+  ],
+  "center": [
+   8.22,
+   46.81
+  ],
+  "radius": 1.58
+ },
+ {
+  "id": "ir",
+  "name": "イラン",
+  "nameEn": "Iran",
+  "population": 92417681,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "テヘラン"
+   }
+  ],
+  "center": [
+   54.28,
+   32.58
+  ],
+  "radius": 10.71
+ },
+ {
+  "id": "nl",
+  "name": "オランダ",
+  "nameEn": "Netherlands",
+  "population": 18087118,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "アムステルダム"
+   }
+  ],
+  "center": [
+   5.64,
+   52.27
+  ],
+  "radius": 1.54
+ },
+ {
+  "id": "li",
+  "name": "リヒテンシュタイン",
+  "nameEn": "Liechtenstein",
+  "population": 41057,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ファドゥーツ"
+   }
+  ],
+  "center": [
+   9.55,
+   47.16
+  ],
+  "radius": 0.11
+ },
+ {
+  "id": "ci",
+  "name": "コートジボワール",
+  "nameEn": "Côte d'Ivoire",
+  "population": 32711547,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ヤムスクロ"
+   }
+  ],
+  "center": [
+   -5.57,
+   7.63
+  ],
+  "radius": 3.82
+ },
+ {
+  "id": "rs",
+  "name": "セルビア",
+  "nameEn": "Serbia",
+  "population": 6549901,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ベオグラード"
+   }
+  ],
+  "center": [
+   20.79,
+   44.22
+  ],
+  "radius": 2.22
+ },
+ {
+  "id": "ml",
+  "name": "マリ",
+  "nameEn": "Mali",
+  "population": 25198821,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "バマコ"
+   }
+  ],
+  "center": [
+   -3.54,
+   17.34
+  ],
+  "radius": 9.27
+ },
+ {
+  "id": "sn",
+  "name": "セネガル",
+  "nameEn": "Senegal",
+  "population": 18931966,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ダカール"
+   }
+  ],
+  "center": [
+   -14.48,
+   14.36
+  ],
+  "radius": 3.59
+ },
+ {
+  "id": "ng",
+  "name": "ナイジェリア",
+  "nameEn": "Nigeria",
+  "population": 237527782,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "アブジャ"
+   }
+  ],
+  "center": [
+   8.09,
+   9.59
+  ],
+  "radius": 6.96
+ },
+ {
+  "id": "bj",
+  "name": "ベナン",
+  "nameEn": "Benin",
+  "population": 14814460,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ポルトノボ"
+   }
+  ],
+  "center": [
+   2.33,
+   9.64
+  ],
+  "radius": 3.5
+ },
+ {
+  "id": "ao",
+  "name": "アンゴラ",
+  "nameEn": "Angola",
+  "population": 39040039,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ルアンダ"
+   }
+  ],
+  "center": [
+   17.56,
+   -12.33
+  ],
+  "radius": 8.09
+ },
+ {
+  "id": "hr",
+  "name": "クロアチア",
+  "nameEn": "Croatia",
+  "population": 3874993,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ザグレブ"
+   }
+  ],
+  "center": [
+   16.42,
+   45.16
+  ],
+  "radius": 2.37
+ },
+ {
+  "id": "si",
+  "name": "スロベニア",
+  "nameEn": "Slovenia",
+  "population": 2132979,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "リュブリャナ"
+   }
+  ],
+  "center": [
+   14.8,
+   46.12
+  ],
+  "radius": 1.26
+ },
+ {
+  "id": "qa",
+  "name": "カタール",
+  "nameEn": "Qatar",
+  "population": 2873401,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ドーハ"
+   }
+  ],
+  "center": [
+   51.18,
+   25.32
+  ],
+  "radius": 0.85
+ },
+ {
+  "id": "sa",
+  "name": "サウジアラビア",
+  "nameEn": "Saudi Arabia",
+  "population": 36973555,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "リヤド"
+   }
+  ],
+  "center": [
+   44.54,
+   24.12
+  ],
+  "radius": 10.51
+ },
+ {
+  "id": "bw",
+  "name": "ボツワナ",
+  "nameEn": "Botswana",
+  "population": 2562122,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ハボローネ"
+   }
+  ],
+  "center": [
+   23.8,
+   -22.19
+  ],
+  "radius": 5.49
+ },
+ {
+  "id": "zw",
+  "name": "ジンバブエ",
+  "nameEn": "Zimbabwe",
+  "population": 16950795,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ハラレ"
+   }
+  ],
+  "center": [
+   29.85,
+   -19
+  ],
+  "radius": 4.52
+ },
+ {
+  "id": "pk",
+  "name": "パキスタン",
+  "nameEn": "Pakistan",
+  "population": 255219554,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "イスラマバード"
+   }
+  ],
+  "center": [
+   69.34,
+   29.95
+  ],
+  "radius": 8.63
+ },
+ {
+  "id": "bg",
+  "name": "ブルガリア",
+  "nameEn": "Bulgaria",
+  "population": 6430284,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ソフィア"
+   }
+  ],
+  "center": [
+   25.22,
+   42.77
+  ],
+  "radius": 2.63
+ },
+ {
+  "id": "th",
+  "name": "タイ",
+  "nameEn": "Thailand",
+  "population": 71619863,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "バンコク"
+   }
+  ],
+  "center": [
+   101.01,
+   15.14
+  ],
+  "radius": 9.5
+ },
+ {
+  "id": "sm",
+  "name": "サンマリノ",
+  "nameEn": "San Marino",
+  "population": 34109,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "サンマリノ"
+   }
+  ],
+  "center": [
+   12.43,
+   43.93
+  ],
+  "radius": 0.04
+ },
+ {
+  "id": "ht",
+  "name": "ハイチ",
+  "nameEn": "Haiti",
+  "population": 11906095,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ポルトープランス"
+   }
+  ],
+  "center": [
+   -72.67,
+   18.93
+  ],
+  "radius": 1.79
+ },
+ {
+  "id": "do",
+  "name": "ドミニカ共和国",
+  "nameEn": "Dominican Rep.",
+  "population": 11520487,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "サントドミンゴ"
+   }
+  ],
+  "center": [
+   -70.5,
+   18.9
+  ],
+  "radius": 2.08
+ },
+ {
+  "id": "td",
+  "name": "チャド",
+  "nameEn": "Chad",
+  "population": 21003705,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ンジャメナ"
+   }
+  ],
+  "center": [
+   18.65,
+   15.33
+  ],
+  "radius": 8.49
+ },
+ {
+  "id": "kw",
+  "name": "クウェート",
+  "nameEn": "Kuwait",
+  "population": 4865298,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "クウェートシティ"
+   }
+  ],
+  "center": [
+   47.57,
+   29.32
+  ],
+  "radius": 1.09
+ },
+ {
+  "id": "sv",
+  "name": "エルサルバドル",
+  "nameEn": "El Salvador",
+  "population": 6365503,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "サンサルバドル"
+   }
+  ],
+  "center": [
+   -88.87,
+   13.73
+  ],
+  "radius": 1.2
+ },
+ {
+  "id": "gt",
+  "name": "グアテマラ",
+  "nameEn": "Guatemala",
+  "population": 18687881,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "グアテマラシティ"
+   }
+  ],
+  "center": [
+   -90.36,
+   15.69
+  ],
+  "radius": 2.41
+ },
+ {
+  "id": "tl",
+  "name": "東ティモール",
+  "nameEn": "Timor-Leste",
+  "population": 1418517,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ディリ"
+   }
+  ],
+  "center": [
+   125.94,
+   -8.8
+  ],
+  "radius": 1.4
+ },
+ {
+  "id": "bn",
+  "name": "ブルネイ",
+  "nameEn": "Brunei",
+  "population": 466330,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "バンダルスリブガワン"
+   }
+  ],
+  "center": [
+   114.73,
+   4.51
+  ],
+  "radius": 0.73
+ },
+ {
+  "id": "mc",
+  "name": "モナコ",
+  "nameEn": "Monaco",
+  "population": 38341,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "モナコ"
+   }
+  ],
+  "center": [
+   7.4,
+   43.74
+  ],
+  "radius": 0.03
+ },
+ {
+  "id": "dz",
+  "name": "アルジェリア",
+  "nameEn": "Algeria",
+  "population": 47435312,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "アルジェ"
+   }
+  ],
+  "center": [
+   2.65,
+   28.15
+  ],
+  "radius": 10.12
+ },
+ {
+  "id": "mz",
+  "name": "モザンビーク",
+  "nameEn": "Mozambique",
+  "population": 35631653,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "マプト"
+   }
+  ],
+  "center": [
+   35.54,
+   -17.27
+  ],
+  "radius": 10.08
+ },
+ {
+  "id": "sz",
+  "name": "エスワティニ",
+  "nameEn": "eSwatini",
+  "population": 1256174,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ムババーネ",
+    "note": "行政"
+   },
+   {
+    "name": "ロバンバ",
+    "note": "立法・王宮"
+   }
+  ],
+  "center": [
+   31.48,
+   -26.56
+  ],
+  "radius": 0.87
+ },
+ {
+  "id": "bi",
+  "name": "ブルンジ",
+  "nameEn": "Burundi",
+  "population": 14390003,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ギテガ"
+   }
+  ],
+  "center": [
+   29.87,
+   -3.36
+  ],
+  "radius": 1.19
+ },
+ {
+  "id": "rw",
+  "name": "ルワンダ",
+  "nameEn": "Rwanda",
+  "population": 14569341,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "キガリ"
+   }
+  ],
+  "center": [
+   29.92,
+   -1.99
+  ],
+  "radius": 1.22
+ },
+ {
+  "id": "mm",
+  "name": "ミャンマー",
+  "nameEn": "Myanmar",
+  "population": 54850648,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ネピドー"
+   }
+  ],
+  "center": [
+   96.49,
+   21.2
+  ],
+  "radius": 11.34
+ },
+ {
+  "id": "bd",
+  "name": "バングラデシュ",
+  "nameEn": "Bangladesh",
+  "population": 175686899,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ダッカ"
+   }
+  ],
+  "center": [
+   90.22,
+   23.88
+  ],
+  "radius": 3.42
+ },
+ {
+  "id": "ad",
+  "name": "アンドラ",
+  "nameEn": "Andorra",
+  "population": 82904,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "アンドラ・ラ・ベリャ"
+   }
+  ],
+  "center": [
+   1.56,
+   42.55
+  ],
+  "radius": 0.14
+ },
+ {
+  "id": "af",
+  "name": "アフガニスタン",
+  "nameEn": "Afghanistan",
+  "population": 43844111,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "カーブル"
+   }
+  ],
+  "center": [
+   66.01,
+   33.84
+  ],
+  "radius": 7.98
+ },
+ {
+  "id": "me",
+  "name": "モンテネグロ",
+  "nameEn": "Montenegro",
+  "population": 623115,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ポドゴリツァ"
+   }
+  ],
+  "center": [
+   19.24,
+   42.78
+  ],
+  "radius": 0.93
+ },
+ {
+  "id": "ba",
+  "name": "ボスニア・ヘルツェゴビナ",
+  "nameEn": "Bosnia and Herz.",
+  "population": 3140095,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "サラエヴォ"
+   }
+  ],
+  "center": [
+   17.78,
+   44.17
+  ],
+  "radius": 1.73
+ },
+ {
+  "id": "ug",
+  "name": "ウガンダ",
+  "nameEn": "Uganda",
+  "population": 51384894,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "カンパラ"
+   }
+  ],
+  "center": [
+   32.37,
+   1.28
+  ],
+  "radius": 3.86
+ },
+ {
+  "id": "cu",
+  "name": "キューバ",
+  "nameEn": "Cuba",
+  "population": 10937203,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ハバナ"
+   }
+  ],
+  "center": [
+   -78.95,
+   21.61
+  ],
+  "radius": 5.58
+ },
+ {
+  "id": "hn",
+  "name": "ホンジュラス",
+  "nameEn": "Honduras",
+  "population": 11005850,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "テグシガルパ"
+   }
+  ],
+  "center": [
+   -86.62,
+   14.82
+  ],
+  "radius": 3.38
+ },
+ {
+  "id": "ec",
+  "name": "エクアドル",
+  "nameEn": "Ecuador",
+  "population": 18289896,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "キト"
+   }
+  ],
+  "center": [
+   -78.39,
+   -1.45
+  ],
+  "radius": 3.64
+ },
+ {
+  "id": "co",
+  "name": "コロンビア",
+  "nameEn": "Colombia",
+  "population": 53425635,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ボゴタ"
+   }
+  ],
+  "center": [
+   -73.08,
+   3.91
+  ],
+  "radius": 8.72
+ },
+ {
+  "id": "py",
+  "name": "パラグアイ",
+  "nameEn": "Paraguay",
+  "population": 7013078,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "アスンシオン"
+   }
+  ],
+  "center": [
+   -58.4,
+   -23.23
+  ],
+  "radius": 4.85
+ },
+ {
+  "id": "pt",
+  "name": "ポルトガル",
+  "nameEn": "Portugal",
+  "population": 11405627,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "リスボン"
+   }
+  ],
+  "center": [
+   -7.98,
+   39.68
+  ],
+  "radius": 2.74
+ },
+ {
+  "id": "md",
+  "name": "モルドバ",
+  "nameEn": "Moldova",
+  "population": 2377108,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "キシナウ"
+   }
+  ],
+  "center": [
+   28.46,
+   47.2
+  ],
+  "radius": 1.75
+ },
+ {
+  "id": "tm",
+  "name": "トルクメニスタン",
+  "nameEn": "Turkmenistan",
+  "population": 7618847,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "アシガバート"
+   }
+  ],
+  "center": [
+   59.38,
+   39.12
+  ],
+  "radius": 5.9
+ },
+ {
+  "id": "jo",
+  "name": "ヨルダン",
+  "nameEn": "Jordan",
+  "population": 11520684,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "アンマン"
+   }
+  ],
+  "center": [
+   36.77,
+   31.25
+  ],
+  "radius": 2.72
+ },
+ {
+  "id": "np",
+  "name": "ネパール",
+  "nameEn": "Nepal",
+  "population": 29618118,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "カトマンズ"
+   }
+  ],
+  "center": [
+   83.92,
+   28.25
+  ],
+  "radius": 4.11
+ },
+ {
+  "id": "ls",
+  "name": "レソト",
+  "nameEn": "Lesotho",
+  "population": 2363325,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "マセル"
+   }
+  ],
+  "center": [
+   28.23,
+   -29.58
+  ],
+  "radius": 1.1
+ },
+ {
+  "id": "cm",
+  "name": "カメルーン",
+  "nameEn": "Cameroon",
+  "population": 29879337,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ヤウンデ"
+   }
+  ],
+  "center": [
+   12.73,
+   5.69
+  ],
+  "radius": 7.57
+ },
+ {
+  "id": "ga",
+  "name": "ガボン",
+  "nameEn": "Gabon",
+  "population": 2593130,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "リーブルヴィル"
+   }
+  ],
+  "center": [
+   11.79,
+   -0.59
+  ],
+  "radius": 3.41
+ },
+ {
+  "id": "ne",
+  "name": "ニジェール",
+  "nameEn": "Niger",
+  "population": 27917831,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ニアメ"
+   }
+  ],
+  "center": [
+   9.39,
+   17.42
+  ],
+  "radius": 9.33
+ },
+ {
+  "id": "bf",
+  "name": "ブルキナファソ",
+  "nameEn": "Burkina Faso",
+  "population": 24074580,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ワガドゥグー"
+   }
+  ],
+  "center": [
+   -1.75,
+   12.27
+  ],
+  "radius": 4.13
+ },
+ {
+  "id": "tg",
+  "name": "トーゴ",
+  "nameEn": "Togo",
+  "population": 8591626,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ロメ"
+   }
+  ],
+  "center": [
+   0.96,
+   8.52
+  ],
+  "radius": 2.84
+ },
+ {
+  "id": "gh",
+  "name": "ガーナ",
+  "nameEn": "Ghana",
+  "population": 35064272,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "アクラ"
+   }
+  ],
+  "center": [
+   -1.22,
+   7.95
+  ],
+  "radius": 3.43
+ },
+ {
+  "id": "gw",
+  "name": "ギニアビサウ",
+  "nameEn": "Guinea-Bissau",
+  "population": 2249515,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ビサウ"
+   }
+  ],
+  "center": [
+   -14.95,
+   12.05
+  ],
+  "radius": 1.76
+ },
+ {
+  "id": "gi",
+  "name": "ジブラルタル",
+  "nameEn": "Gibraltar",
+  "belongsTo": "イギリス領",
+  "population": 40126,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ジブラルタル"
+   }
+  ],
+  "center": [
+   -5.35,
+   36.13
+  ],
+  "radius": 0.01
+ },
+ {
+  "id": "us",
+  "name": "アメリカ",
+  "nameEn": "United States",
+  "population": 341784857,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ワシントンD.C."
+   }
+  ],
+  "center": [
+   -99.13,
+   39.53
+  ],
+  "radius": 24.24
+ },
+ {
+  "id": "ca",
+  "name": "カナダ",
+  "nameEn": "Canada",
+  "population": 41651653,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "オタワ"
+   }
+  ],
+  "center": [
+   -102.34,
+   57.94
+  ],
+  "radius": 26.8
+ },
+ {
+  "id": "mx",
+  "name": "メキシコ",
+  "nameEn": "Mexico",
+  "population": 131946900,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "メキシコシティ"
+   }
+  ],
+  "center": [
+   -102.51,
+   23.94
+  ],
+  "radius": 15.45
+ },
+ {
+  "id": "bz",
+  "name": "ベリーズ",
+  "nameEn": "Belize",
+  "population": 422924,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ベルモパン"
+   }
+  ],
+  "center": [
+   -88.71,
+   17.2
+  ],
+  "radius": 1.4
+ },
+ {
+  "id": "pa",
+  "name": "パナマ",
+  "nameEn": "Panama",
+  "population": 4571189,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "パナマシティ"
+   }
+  ],
+  "center": [
+   -80.1,
+   8.52
+  ],
+  "radius": 2.95
+ },
+ {
+  "id": "ve",
+  "name": "ベネズエラ",
+  "nameEn": "Venezuela",
+  "population": 28516896,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "カラカス"
+   }
+  ],
+  "center": [
+   -66.18,
+   7.12
+  ],
+  "radius": 7.44
+ },
+ {
+  "id": "pg",
+  "name": "パプアニューギニア",
+  "nameEn": "Papua New Guinea",
+  "population": 10762817,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ポートモレスビー"
+   }
+  ],
+  "center": [
+   144.25,
+   -6.62
+  ],
+  "radius": 7.49
+ },
+ {
+  "id": "eg",
+  "name": "エジプト",
+  "nameEn": "Egypt",
+  "population": 118365995,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "カイロ"
+   }
+  ],
+  "center": [
+   29.86,
+   26.49
+  ],
+  "radius": 7.82
+ },
+ {
+  "id": "ye",
+  "name": "イエメン",
+  "nameEn": "Yemen",
+  "population": 41773878,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "サナア"
+   }
+  ],
+  "center": [
+   47.54,
+   15.94
+  ],
+  "radius": 5.37
+ },
+ {
+  "id": "mr",
+  "name": "モーリタニア",
+  "nameEn": "Mauritania",
+  "population": 5315065,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ヌアクショット"
+   }
+  ],
+  "center": [
+   -10.34,
+   20.26
+  ],
+  "radius": 7.38
+ },
+ {
+  "id": "ke",
+  "name": "ケニア",
+  "nameEn": "Kenya",
+  "population": 57532493,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ナイロビ"
+   }
+  ],
+  "center": [
+   37.84,
+   0.53
+  ],
+  "radius": 5.38
+ },
+ {
+  "id": "gq",
+  "name": "赤道ギニア",
+  "nameEn": "Eq. Guinea",
+  "population": 1938431,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "シウダー・デ・ラ・パス"
+   }
+  ],
+  "center": [
+   10.46,
+   1.57
+  ],
+  "radius": 1.18
+ },
+ {
+  "id": "gm",
+  "name": "ガンビア",
+  "nameEn": "Gambia",
+  "population": 2822093,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "バンジュール"
+   }
+  ],
+  "center": [
+   -15.43,
+   13.45
+  ],
+  "radius": 1.57
+ },
+ {
+  "id": "hk",
+  "name": "香港",
+  "nameEn": "Hong Kong",
+  "belongsTo": "中国の特別行政区",
+  "population": 7498900,
+  "populationYear": 2025,
+  "capitals": [],
+  "center": [
+   114.15,
+   22.43
+  ],
+  "radius": 0.22
+ },
+ {
+  "id": "va",
+  "name": "バチカン市国",
+  "nameEn": "Vatican",
+  "population": 825,
+  "populationYear": 2019,
+  "capitals": [
+   {
+    "name": "バチカン"
+   }
+  ],
+  "center": [
+   12.45,
+   41.9
+  ],
+  "radius": 0
+ },
+ {
+  "id": "aq",
+  "name": "南極大陸",
+  "nameEn": "Antarctica",
+  "population": null,
+  "capitals": [],
+  "center": [
+   20.83,
+   -80.56
+  ],
+  "radius": 29.28
+ },
+ {
+  "id": "au",
+  "name": "オーストラリア",
+  "nameEn": "Australia",
+  "population": 27611026,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "キャンベラ"
+   }
+  ],
+  "center": [
+   134.36,
+   -25.57
+  ],
+  "radius": 19.12
+ },
+ {
+  "id": "gl",
+  "name": "グリーンランド",
+  "nameEn": "Greenland",
+  "belongsTo": "デンマーク王国の自治領",
+  "population": 56831,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ヌーク"
+   }
+  ],
+  "center": [
+   -41.44,
+   74.74
+  ],
+  "radius": 14.79
+ },
+ {
+  "id": "fj",
+  "name": "フィジー",
+  "nameEn": "Fiji",
+  "population": 933154,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "スバ"
+   }
+  ],
+  "center": [
+   178.41,
+   -17.4
+  ],
+  "radius": 1.97
+ },
+ {
+  "id": "nz",
+  "name": "ニュージーランド",
+  "nameEn": "New Zealand",
+  "population": 5324700,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ウェリントン"
+   }
+  ],
+  "center": [
+   172.86,
+   -41.69
+  ],
+  "radius": 7.27
+ },
+ {
+  "id": "nc",
+  "name": "ニューカレドニア",
+  "nameEn": "New Caledonia",
+  "belongsTo": "フランス領",
+  "population": 295333,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ヌメア"
+   }
+  ],
+  "center": [
+   165.5,
+   -21.33
+  ],
+  "radius": 1.82
+ },
+ {
+  "id": "mg",
+  "name": "マダガスカル",
+  "nameEn": "Madagascar",
+  "population": 32740678,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "アンタナナリボ"
+   }
+  ],
+  "center": [
+   46.71,
+   -19.37
+  ],
+  "radius": 7.83
+ },
+ {
+  "id": "ph",
+  "name": "フィリピン",
+  "nameEn": "Philippines",
+  "population": 116786962,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "マニラ"
+   }
+  ],
+  "center": [
+   123.06,
+   12.05
+  ],
+  "radius": 6.92
+ },
+ {
+  "id": "lk",
+  "name": "スリランカ",
+  "nameEn": "Sri Lanka",
+  "population": 21756000,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "スリジャヤワルダナプラコッテ"
+   }
+  ],
+  "center": [
+   80.71,
+   7.61
+  ],
+  "radius": 2.32
+ },
+ {
+  "id": "cw",
+  "name": "キュラソー",
+  "nameEn": "Curaçao",
+  "belongsTo": "オランダ王国の構成国",
+  "population": 157060,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ウィレムスタッド"
+   }
+  ],
+  "center": [
+   -68.96,
+   12.18
+  ],
+  "radius": 0.23
+ },
+ {
+  "id": "aw",
+  "name": "アルバ",
+  "nameEn": "Aruba",
+  "belongsTo": "オランダ王国の構成国",
+  "population": 109545,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "オラニエスタッド"
+   }
+  ],
+  "center": [
+   -69.97,
+   12.5
+  ],
+  "radius": 0.11
+ },
+ {
+  "id": "bs",
+  "name": "バハマ",
+  "nameEn": "Bahamas",
+  "population": 403033,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ナッソー"
+   }
+  ],
+  "center": [
+   -76.89,
+   24.11
+  ],
+  "radius": 4.67
+ },
+ {
+  "id": "tc",
+  "name": "タークス・カイコス諸島",
+  "nameEn": "Turks and Caicos Is.",
+  "belongsTo": "イギリス領",
+  "population": 46855,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "コックバーンタウン"
+   }
+  ],
+  "center": [
+   -71.73,
+   21.81
+  ],
+  "radius": 0.1
+ },
+ {
+  "id": "tw",
+  "name": "台湾",
+  "nameEn": "Taiwan",
+  "population": 23568378,
+  "populationYear": 2020,
+  "capitals": [
+   {
+    "name": "台北"
+   }
+  ],
+  "center": [
+   120.96,
+   23.75
+  ],
+  "radius": 1.83
+ },
+ {
+  "id": "jp",
+  "name": "日本",
+  "nameEn": "Japan",
+  "population": 123366734,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "東京"
+   }
+  ],
+  "center": [
+   139.06,
+   38.38
+  ],
+  "radius": 7.91
+ },
+ {
+  "id": "pm",
+  "name": "サンピエール島・ミクロン島",
+  "nameEn": "St. Pierre and Miquelon",
+  "belongsTo": "フランス領",
+  "population": 5997,
+  "populationYear": 2017,
+  "capitals": [
+   {
+    "name": "サンピエール"
+   }
+  ],
+  "center": [
+   -56.33,
+   47.03
+  ],
+  "radius": 0.14
+ },
+ {
+  "id": "is",
+  "name": "アイスランド",
+  "nameEn": "Iceland",
+  "population": 391884,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "レイキャヴィーク"
+   }
+  ],
+  "center": [
+   -18.64,
+   65.01
+  ],
+  "radius": 2.49
+ },
+ {
+  "id": "pn",
+  "name": "ピトケアン諸島",
+  "nameEn": "Pitcairn Is.",
+  "belongsTo": "イギリス領",
+  "population": 54,
+  "populationYear": 2016,
+  "capitals": [
+   {
+    "name": "アダムスタウン"
+   }
+  ],
+  "center": [
+   -128.32,
+   -24.36
+  ],
+  "radius": 0.04
+ },
+ {
+  "id": "pf",
+  "name": "フランス領ポリネシア",
+  "nameEn": "Fr. Polynesia",
+  "belongsTo": "フランス領",
+  "population": 282465,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "パペーテ"
+   }
+  ],
+  "center": [
+   -146.86,
+   -15.81
+  ],
+  "radius": 9.9
+ },
+ {
+  "id": "tf",
+  "name": "フランス領南方・南極地域",
+  "nameEn": "Fr. S. and Antarctic Lands",
+  "belongsTo": "フランス領",
+  "population": null,
+  "capitals": [],
+  "center": [
+   69.5,
+   -49.31
+  ],
+  "radius": 0.74
+ },
+ {
+  "id": "sc",
+  "name": "セーシェル",
+  "nameEn": "Seychelles",
+  "population": 122730,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ヴィクトリア"
+   }
+  ],
+  "center": [
+   55.48,
+   -4.68
+  ],
+  "radius": 0.08
+ },
+ {
+  "id": "ki",
+  "name": "キリバス",
+  "nameEn": "Kiribati",
+  "population": 136488,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "タラワ"
+   }
+  ],
+  "center": [
+   -157.34,
+   1.81
+  ],
+  "radius": 0.16
+ },
+ {
+  "id": "mh",
+  "name": "マーシャル諸島",
+  "nameEn": "Marshall Is.",
+  "population": 36282,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "マジュロ"
+   }
+  ],
+  "center": [
+   171.31,
+   7.09
+  ],
+  "radius": 0.09
+ },
+ {
+  "id": "tt",
+  "name": "トリニダード・トバゴ",
+  "nameEn": "Trinidad and Tobago",
+  "population": 1367764,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ポートオブスペイン"
+   }
+  ],
+  "center": [
+   -61.28,
+   10.43
+  ],
+  "radius": 0.53
+ },
+ {
+  "id": "gd",
+  "name": "グレナダ",
+  "nameEn": "Grenada",
+  "population": 117303,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "セントジョージズ"
+   }
+  ],
+  "center": [
+   -61.67,
+   12.12
+  ],
+  "radius": 0.12
+ },
+ {
+  "id": "vc",
+  "name": "セントビンセント・グレナディーン",
+  "nameEn": "St. Vin. and Gren.",
+  "population": 99924,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "キングスタウン"
+   }
+  ],
+  "center": [
+   -61.2,
+   13.25
+  ],
+  "radius": 0.12
+ },
+ {
+  "id": "bb",
+  "name": "バルバドス",
+  "nameEn": "Barbados",
+  "population": 282623,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ブリッジタウン"
+   }
+  ],
+  "center": [
+   -59.55,
+   13.16
+  ],
+  "radius": 0.17
+ },
+ {
+  "id": "lc",
+  "name": "セントルシア",
+  "nameEn": "Saint Lucia",
+  "population": 180149,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "カストリーズ"
+   }
+  ],
+  "center": [
+   -60.97,
+   13.9
+  ],
+  "radius": 0.22
+ },
+ {
+  "id": "dm",
+  "name": "ドミニカ国",
+  "nameEn": "Dominica",
+  "population": 65871,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ロゾー"
+   }
+  ],
+  "center": [
+   -61.36,
+   15.44
+  ],
+  "radius": 0.24
+ },
+ {
+  "id": "ms",
+  "name": "モントセラト",
+  "nameEn": "Montserrat",
+  "belongsTo": "イギリス領",
+  "population": 4649,
+  "populationYear": 2019,
+  "capitals": [
+   {
+    "name": "ブレイズ",
+    "note": "事実上"
+   }
+  ],
+  "center": [
+   -62.19,
+   16.76
+  ],
+  "radius": 0.06
+ },
+ {
+  "id": "ag",
+  "name": "アンティグア・バーブーダ",
+  "nameEn": "Antigua and Barb.",
+  "population": 94209,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "セントジョンズ"
+   }
+  ],
+  "center": [
+   -61.8,
+   17.07
+  ],
+  "radius": 0.12
+ },
+ {
+  "id": "kn",
+  "name": "セントクリストファー・ネービス",
+  "nameEn": "Saint Kitts and Nevis",
+  "population": 46922,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "バセテール"
+   }
+  ],
+  "center": [
+   -62.76,
+   17.35
+  ],
+  "radius": 0.14
+ },
+ {
+  "id": "vi",
+  "name": "アメリカ領ヴァージン諸島",
+  "nameEn": "U.S. Virgin Is.",
+  "belongsTo": "アメリカ領",
+  "population": 103792,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "シャーロット・アマリー"
+   }
+  ],
+  "center": [
+   -64.78,
+   17.74
+  ],
+  "radius": 0.21
+ },
+ {
+  "id": "bl",
+  "name": "サン・バルテルミー",
+  "nameEn": "St-Barthélemy",
+  "belongsTo": "フランス領",
+  "population": 9961,
+  "populationYear": 2017,
+  "capitals": [
+   {
+    "name": "グスタビア"
+   }
+  ],
+  "center": [
+   -62.83,
+   17.91
+  ],
+  "radius": 0.04
+ },
+ {
+  "id": "pr",
+  "name": "プエルトリコ",
+  "nameEn": "Puerto Rico",
+  "belongsTo": "アメリカ領",
+  "population": 3184835,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "サン・フアン"
+   }
+  ],
+  "center": [
+   -66.48,
+   18.22
+  ],
+  "radius": 0.81
+ },
+ {
+  "id": "ai",
+  "name": "アンギラ",
+  "nameEn": "Anguilla",
+  "belongsTo": "イギリス領",
+  "population": 14731,
+  "populationYear": 2018,
+  "capitals": [
+   {
+    "name": "バレー"
+   }
+  ],
+  "center": [
+   -63.04,
+   18.24
+  ],
+  "radius": 0.05
+ },
+ {
+  "id": "vg",
+  "name": "イギリス領ヴァージン諸島",
+  "nameEn": "British Virgin Is.",
+  "belongsTo": "イギリス領",
+  "population": 39732,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ロードタウン"
+   }
+  ],
+  "center": [
+   -64.61,
+   18.43
+  ],
+  "radius": 0.05
+ },
+ {
+  "id": "jm",
+  "name": "ジャマイカ",
+  "nameEn": "Jamaica",
+  "population": 2837077,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "キングストン"
+   }
+  ],
+  "center": [
+   -77.32,
+   18.16
+  ],
+  "radius": 1.1
+ },
+ {
+  "id": "ky",
+  "name": "ケイマン諸島",
+  "nameEn": "Cayman Is.",
+  "belongsTo": "イギリス領",
+  "population": 75844,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ジョージタウン"
+   }
+  ],
+  "center": [
+   -81.21,
+   19.33
+  ],
+  "radius": 0.09
+ },
+ {
+  "id": "bm",
+  "name": "バミューダ",
+  "nameEn": "Bermuda",
+  "belongsTo": "イギリス領",
+  "population": 64555,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ハミルトン"
+   }
+  ],
+  "center": [
+   -64.72,
+   32.33
+  ],
+  "radius": 0.07
+ },
+ {
+  "id": "hm",
+  "name": "ハード島・マクドナルド諸島",
+  "nameEn": "Heard I. and McDonald Is.",
+  "belongsTo": "オーストラリア領",
+  "population": null,
+  "capitals": [],
+  "center": [
+   73.52,
+   -53.09
+  ],
+  "radius": 0.13
+ },
+ {
+  "id": "sh",
+  "name": "セントヘレナ",
+  "nameEn": "Saint Helena",
+  "belongsTo": "イギリス領",
+  "population": 4534,
+  "populationYear": 2016,
+  "capitals": [
+   {
+    "name": "ジェームズタウン"
+   }
+  ],
+  "center": [
+   -5.73,
+   -15.97
+  ],
+  "radius": 0.06
+ },
+ {
+  "id": "mu",
+  "name": "モーリシャス",
+  "nameEn": "Mauritius",
+  "population": 1243741,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ポートルイス"
+   }
+  ],
+  "center": [
+   57.58,
+   -20.28
+  ],
+  "radius": 0.3
+ },
+ {
+  "id": "km",
+  "name": "コモロ",
+  "nameEn": "Comoros",
+  "population": 882847,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "モロニ"
+   }
+  ],
+  "center": [
+   43.68,
+   -11.82
+  ],
+  "radius": 0.99
+ },
+ {
+  "id": "st",
+  "name": "サントメ・プリンシペ",
+  "nameEn": "Sao Tome and Principe",
+  "population": 240254,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "サントメ"
+   }
+  ],
+  "center": [
+   6.61,
+   0.23
+  ],
+  "radius": 0.22
+ },
+ {
+  "id": "cv",
+  "name": "カーボベルデ",
+  "nameEn": "Cabo Verde",
+  "population": 527326,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "プライア"
+   }
+  ],
+  "center": [
+   -23.95,
+   15.88
+  ],
+  "radius": 1.79
+ },
+ {
+  "id": "mt",
+  "name": "マルタ",
+  "nameEn": "Malta",
+  "population": 581252,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "バレッタ"
+   }
+  ],
+  "center": [
+   14.46,
+   35.88
+  ],
+  "radius": 0.1
+ },
+ {
+  "id": "je",
+  "name": "ジャージー",
+  "nameEn": "Jersey",
+  "belongsTo": "イギリス王室属領",
+  "population": 107800,
+  "populationYear": 2019,
+  "capitals": [
+   {
+    "name": "セント・ヘリア"
+   }
+  ],
+  "center": [
+   -2.13,
+   49.22
+  ],
+  "radius": 0.08
+ },
+ {
+  "id": "gg",
+  "name": "ガーンジー",
+  "nameEn": "Guernsey",
+  "belongsTo": "イギリス王室属領",
+  "population": 62792,
+  "populationYear": 2019,
+  "capitals": [
+   {
+    "name": "セント・ピーター・ポート"
+   }
+  ],
+  "center": [
+   -2.59,
+   49.45
+  ],
+  "radius": 0.05
+ },
+ {
+  "id": "im",
+  "name": "マン島",
+  "nameEn": "Isle of Man",
+  "belongsTo": "イギリス王室属領",
+  "population": 84118,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ダグラス"
+   }
+  ],
+  "center": [
+   -4.54,
+   54.22
+  ],
+  "radius": 0.19
+ },
+ {
+  "id": "ax",
+  "name": "オーランド諸島",
+  "nameEn": "Åland",
+  "belongsTo": "フィンランドの自治領",
+  "population": 29884,
+  "populationYear": 2019,
+  "capitals": [
+   {
+    "name": "マリエハムン"
+   }
+  ],
+  "center": [
+   19.97,
+   60.21
+  ],
+  "radius": 0.17
+ },
+ {
+  "id": "fo",
+  "name": "フェロー諸島",
+  "nameEn": "Faeroe Islands",
+  "belongsTo": "デンマーク王国の自治領",
+  "population": 54862,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "トースハウン"
+   }
+  ],
+  "center": [
+   -6.93,
+   62.15
+  ],
+  "radius": 0.22
+ },
+ {
+  "id": "io",
+  "name": "イギリス領インド洋地域",
+  "nameEn": "Br. Indian Ocean Ter.",
+  "belongsTo": "イギリス領",
+  "population": null,
+  "capitals": [],
+  "center": [
+   72.43,
+   -7.35
+  ],
+  "radius": 0.1
+ },
+ {
+  "id": "sg",
+  "name": "シンガポール",
+  "nameEn": "Singapore",
+  "population": 6111175,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "シンガポール"
+   }
+  ],
+  "center": [
+   103.81,
+   1.36
+  ],
+  "radius": 0.17
+ },
+ {
+  "id": "nf",
+  "name": "ノーフォーク島",
+  "nameEn": "Norfolk Island",
+  "belongsTo": "オーストラリア領",
+  "population": 2169,
+  "populationYear": 2011,
+  "capitals": [
+   {
+    "name": "キングストン"
+   }
+  ],
+  "center": [
+   167.95,
+   -29.03
+  ],
+  "radius": 0.04
+ },
+ {
+  "id": "ck",
+  "name": "クック諸島",
+  "nameEn": "Cook Is.",
+  "belongsTo": "ニュージーランドと自由連合",
+  "population": 17459,
+  "populationYear": 2016,
+  "capitals": [
+   {
+    "name": "アバルア"
+   }
+  ],
+  "center": [
+   -159.78,
+   -21.22
+  ],
+  "radius": 0.05
+ },
+ {
+  "id": "to",
+  "name": "トンガ",
+  "nameEn": "Tonga",
+  "population": 103742,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ヌクアロファ"
+   }
+  ],
+  "center": [
+   -175.2,
+   -21.19
+  ],
+  "radius": 0.14
+ },
+ {
+  "id": "wf",
+  "name": "ウォリス・フツナ",
+  "nameEn": "Wallis and Futuna Islands",
+  "belongsTo": "フランス領",
+  "population": 11558,
+  "populationYear": 2018,
+  "capitals": [
+   {
+    "name": "マタウトゥ"
+   }
+  ],
+  "center": [
+   -178.11,
+   -14.29
+  ],
+  "radius": 0.07
+ },
+ {
+  "id": "ws",
+  "name": "サモア",
+  "nameEn": "Samoa",
+  "population": 219306,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "アピア"
+   }
+  ],
+  "center": [
+   -172.16,
+   -13.76
+  ],
+  "radius": 0.74
+ },
+ {
+  "id": "sb",
+  "name": "ソロモン諸島",
+  "nameEn": "Solomon Is.",
+  "population": 838645,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ホニアラ"
+   }
+  ],
+  "center": [
+   159.72,
+   -8.88
+  ],
+  "radius": 3.93
+ },
+ {
+  "id": "tv",
+  "name": "ツバル",
+  "nameEn": "Tuvalu",
+  "population": 9492,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "フナフティ"
+   }
+  ],
+  "center": [
+   179.2,
+   -8.53
+  ],
+  "radius": 0.02
+ },
+ {
+  "id": "mv",
+  "name": "モルディブ",
+  "nameEn": "Maldives",
+  "population": 529676,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "マレ"
+   }
+  ],
+  "center": [
+   73.53,
+   4.2
+  ],
+  "radius": 0.04
+ },
+ {
+  "id": "nr",
+  "name": "ナウル",
+  "nameEn": "Nauru",
+  "population": 12025,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ヤレン"
+   }
+  ],
+  "center": [
+   166.93,
+   -0.52
+  ],
+  "radius": 0.04
+ },
+ {
+  "id": "fm",
+  "name": "ミクロネシア連邦",
+  "nameEn": "Micronesia",
+  "population": 113683,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "パリキール"
+   }
+  ],
+  "center": [
+   158.23,
+   6.88
+  ],
+  "radius": 0.11
+ },
+ {
+  "id": "gs",
+  "name": "サウスジョージア・サウスサンドウィッチ諸島",
+  "nameEn": "S. Geo. and the Is.",
+  "belongsTo": "イギリス領",
+  "population": null,
+  "capitals": [],
+  "center": [
+   -36.64,
+   -54.38
+  ],
+  "radius": 0.68
+ },
+ {
+  "id": "fk",
+  "name": "フォークランド諸島",
+  "nameEn": "Falkland Is.",
+  "belongsTo": "イギリス領",
+  "population": 3398,
+  "populationYear": 2016,
+  "capitals": [
+   {
+    "name": "スタンリー"
+   }
+  ],
+  "center": [
+   -59.3,
+   -51.74
+  ],
+  "radius": 1.03
+ },
+ {
+  "id": "vu",
+  "name": "バヌアツ",
+  "nameEn": "Vanuatu",
+  "population": 335169,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ポートビラ"
+   }
+  ],
+  "center": [
+   167.05,
+   -15.57
+  ],
+  "radius": 1.14
+ },
+ {
+  "id": "nu",
+  "name": "ニウエ",
+  "nameEn": "Niue",
+  "belongsTo": "ニュージーランドと自由連合",
+  "population": 1620,
+  "populationYear": 2018,
+  "capitals": [
+   {
+    "name": "アロフィ"
+   }
+  ],
+  "center": [
+   -169.87,
+   -19.06
+  ],
+  "radius": 0.09
+ },
+ {
+  "id": "as",
+  "name": "アメリカ領サモア",
+  "nameEn": "American Samoa",
+  "belongsTo": "アメリカ領",
+  "population": 46029,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "パゴパゴ"
+   }
+  ],
+  "center": [
+   -170.72,
+   -14.31
+  ],
+  "radius": 0.13
+ },
+ {
+  "id": "pw",
+  "name": "パラオ",
+  "nameEn": "Palau",
+  "population": 17663,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "マルキョク"
+   }
+  ],
+  "center": [
+   134.59,
+   7.55
+  ],
+  "radius": 0.18
+ },
+ {
+  "id": "gu",
+  "name": "グアム",
+  "nameEn": "Guam",
+  "belongsTo": "アメリカ領",
+  "population": 168999,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "ハガニア"
+   }
+  ],
+  "center": [
+   144.77,
+   13.43
+  ],
+  "radius": 0.24
+ },
+ {
+  "id": "mp",
+  "name": "北マリアナ諸島",
+  "nameEn": "N. Mariana Is.",
+  "belongsTo": "アメリカ領",
+  "population": 43541,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "サイパン"
+   }
+  ],
+  "center": [
+   145.74,
+   15.2
+  ],
+  "radius": 0.08
+ },
+ {
+  "id": "bh",
+  "name": "バーレーン",
+  "nameEn": "Bahrain",
+  "population": 1603260,
+  "populationYear": 2025,
+  "capitals": [
+   {
+    "name": "マナーマ"
+   }
+  ],
+  "center": [
+   50.54,
+   26.03
+  ],
+  "radius": 0.18
+ },
+ {
+  "id": "mo",
+  "name": "マカオ",
+  "nameEn": "Macao",
+  "belongsTo": "中国の特別行政区",
+  "population": 685900,
+  "populationYear": 2025,
+  "capitals": [],
+  "center": [
+   113.55,
+   22.14
+  ],
+  "radius": 0.03
+ }
+]
