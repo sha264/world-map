@@ -64,8 +64,6 @@ const map = new GlobeMap({
   pitchWithRotate: false,
   touchPitch: false,
   fadeDuration: 200,
-  // 3倍の画面でも2倍で描く。見た目はほぼ変わらず、塗る画素は半分以下になる
-  pixelRatio: Math.min(devicePixelRatio, 2),
   attributionControl: false,
 });
 map.addControl(new AttributionControl({ compact: true }), "bottom-right");
