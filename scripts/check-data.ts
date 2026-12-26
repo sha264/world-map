@@ -1,6 +1,7 @@
 /** 生成データの抜け・食い違いを見つける。npm run check / npm run build で走る */
 import { existsSync, readFileSync } from "node:fs";
 import worldCountries from "world-countries";
+import { landHoles } from "./holes";
 import { searchEntries } from "../src/search-match";
 import type { Country, SearchEntry } from "../src/types";
 
@@ -35,6 +36,9 @@ const zooms = (name: string) => JSON.parse(style.match(new RegExp(`${name}_ZOOMS
 const covers = (list: number[], z: number) => list.some((v) => Math.abs(v - z) < 0.01);
 for (const { properties: p } of labels) expect(covers(zooms("COUNTRY"), p.zoom), `${p.name}: 拡大率 ${p.zoom} の層がない`);
 for (const { properties: p } of places) expect(covers(zooms(p.capital ? "CAPITAL" : "CITY"), p.zoom), `${p.name}: 拡大率 ${p.zoom} の層がない`);
+
+const holes = await landHoles(readFileSync("public/data/countries.geojson", "utf8"));
+expect(holes.length === 0, `陸地に穴がある: ${holes.map((h) => h[0]).join(" / ")}`);
 
 // 検索: 代表的な入力で、期待する候補が先頭に来るか
 const entries: SearchEntry[] = json("src/generated/search.json");

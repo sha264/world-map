@@ -12,6 +12,7 @@
 ## 直す場所
 
 - 国名・首都・都市名・帰属の誤り: `scripts/overrides.ts` を直して `npm run data`
+- 国名は国の重心に置き、都市と重なる国だけその都市の真上に置く(`scripts/build-data.ts` が自動で判定)
 - 形の細かさ、都市の数、ラベルが出る拡大率: `scripts/build-data.ts`(拡大率を増減したら `src/style.ts` の `*_ZOOMS` も合わせる)
 - 色: `src/theme.ts`(地図)、`src/style.css`(カードとボタン)
 - 操作: `src/main.ts`、検索: `src/search.ts`(表記ゆれは `src/search-match.ts`、読み・別名は `scripts/overrides.ts` の `ALIASES`)

@@ -7,6 +7,7 @@ import { existsSync } from "node:fs";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import mapshaper from "mapshaper";
+import { landHoles } from "./holes";
 import type { Capital, Country, SearchEntry } from "../src/types";
 import {
   ALIASES, BELONGS_TO, CAPITALS, CITY_NAME, COUNTRY_NAME, DROP, FAMOUS, MERGE_INTO, NO_CAPITAL, UNCLAIMED, UNINHABITED,
@@ -23,8 +24,6 @@ const SOURCES = {
 };
 /** 残す頂点の割合。小さいほど形が単純になる */
 const DETAIL = "8%";
-/** 国名の位置と首都がこの距離(度)より近い国は、国名を首都の点の真上に置く */
-const COMPACT_DEGREES = 0.9;
 
 type Props = Record<string, any>;
 interface Feature { type: "Feature"; properties: Props; geometry: { type: string; coordinates: any } }
@@ -62,6 +61,10 @@ const shapes = collection(
     return { ...f, properties: { id: idOf(a3), color: byCode.get(a3)!.MAPCOLOR7 } };
   }),
 );
+// 領有が争われ、どの国にも入っていない陸地。放っておくと海に見える
+for (const ring of await landHoles(JSON.stringify(shapes))) {
+  shapes.features.push({ type: "Feature", properties: { id: "", color: 0 }, geometry: { type: "Polygon", coordinates: [ring.toReversed()] } });
+}
 const out: Record<string, Uint8Array> = await mapshaper.applyCommands(
   [
     "-i world.json",
@@ -77,24 +80,27 @@ const out: Record<string, Uint8Array> = await mapshaper.applyCommands(
 
 // --- 国の中心と広がり(球面上で計算するので、日付変更線をまたぐ国でもずれない) ---
 type Vec = [number, number, number];
+type LngLat = [number, number];
 const RAD = Math.PI / 180;
 const toVec = ([lng, lat]: number[]): Vec => [Math.cos(lat * RAD) * Math.cos(lng * RAD), Math.cos(lat * RAD) * Math.sin(lng * RAD), Math.sin(lat * RAD)];
 
-/** 多角形の面積(球面の近似)と重心の向き */
+/** 多角形の面積と重心。縦を sin(緯度) にすると面積が正しくなり、高緯度の国でも重心が北へずれない */
 function measure(ring: number[][]) {
   let area = 0, x = 0, y = 0;
   for (let i = 0; i < ring.length - 1; i++) {
-    const [x1, y1] = ring[i], [x2, y2] = ring[i + 1];
+    const [x1, y1] = [ring[i][0] * RAD, Math.sin(ring[i][1] * RAD)];
+    const [x2, y2] = [ring[i + 1][0] * RAD, Math.sin(ring[i + 1][1] * RAD)];
     const cross = x1 * y2 - x2 * y1;
     area += cross; x += (x1 + x2) * cross; y += (y1 + y2) * cross;
   }
-  const centroid = [x / (3 * area), y / (3 * area)];
-  return { ring, area: Math.abs(area / 2) * Math.cos(centroid[1] * RAD), centroid };
+  const centroid: LngLat = [x / (3 * area) / RAD, Math.asin(y / (3 * area)) / RAD];
+  return { ring, area: Math.abs(area / 2), centroid };
 }
+type Part = ReturnType<typeof measure>;
+const partsOf = (g: Feature["geometry"]): Part[] =>
+  ((g.type === "Polygon" ? [g.coordinates] : g.coordinates) as number[][][][]).map((p) => measure(p[0])).filter((p) => p.area > 0);
 
-function extentOf(geometry: Feature["geometry"]): Pick<Country, "center" | "radius"> {
-  const polygons: number[][][][] = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
-  const parts = polygons.map((p) => measure(p[0])).filter((p) => p.area > 0);
+function extentOf(parts: Part[]): Pick<Country, "center" | "radius"> {
   const largest = Math.max(...parts.map((p) => p.area));
   const main = parts.filter((p) => p.area >= largest * 0.25);
   const sum: Vec = [0, 0, 0];
@@ -105,9 +111,58 @@ function extentOf(geometry: Feature["geometry"]): Pick<Country, "center" | "radi
   const round = (v: number) => Math.round(v * 100) / 100;
   return { center: [round(Math.atan2(c[1], c[0]) / RAD), round(Math.asin(c[2]) / RAD)], radius: round(Math.max(...angles)) };
 }
-const extents = new Map(
-  (JSON.parse(Buffer.from(out["countries.geojson"]).toString()) as Collection).features.map((f) => [f.properties.id as string, extentOf(f.geometry)]),
+const partsById = new Map(
+  (JSON.parse(Buffer.from(out["countries.geojson"]).toString()) as Collection).features.map((f) => [f.properties.id as string, partsOf(f.geometry)]),
 );
+
+// --- 国名を置く位置 ---
+/** 近い2点の距離(度)。横は緯度による縮みを直す */
+const offset = (a: LngLat, b: LngLat): LngLat => [(a[0] - b[0]) * Math.cos(b[1] * RAD), a[1] - b[1]];
+const distance = (a: LngLat, b: LngLat) => Math.hypot(...offset(a, b));
+
+/** 海岸や国境までの距離。外側なら負 */
+function clearance(at: LngLat, ring: number[][]) {
+  let inside = false, nearest = Infinity;
+  for (let i = 0; i < ring.length - 1; i++) {
+    const [ax, ay] = offset(ring[i] as LngLat, at), [bx, by] = offset(ring[i + 1] as LngLat, at);
+    if (ay > 0 !== by > 0 && ax + ((bx - ax) * -ay) / (by - ay) > 0) inside = !inside;
+    const t = Math.min(1, Math.max(0, -(ax * (bx - ax) + ay * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2 || 1)));
+    nearest = Math.min(nearest, Math.hypot(ax + t * (bx - ax), ay + t * (by - ay)));
+  }
+  return inside ? nearest : -nearest;
+}
+
+/** 重心。三日月形などで重心が国の外に出るときは、国境からいちばん遠い内側の点 */
+function middleOf({ ring, centroid }: Part): LngLat {
+  if (clearance(centroid, ring) > 0) return centroid;
+  const xs = ring.map((p) => p[0]), ys = ring.map((p) => p[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  let best = centroid, depth = -Infinity;
+  for (let i = 1; i < 60; i++) for (let j = 1; j < 60; j++) {
+    const at: LngLat = [x0 + ((x1 - x0) * i) / 60, y0 + ((y1 - y0) * j) / 60];
+    const d = clearance(at, ring);
+    if (d > depth) [best, depth] = [at, d];
+  }
+  return best;
+}
+
+/** いちばん大きな陸地の真ん中。小さな島ばかりの国は、首都のある島を選ぶ */
+function labelPoint(parts: Part[], capital?: LngLat): LngLat {
+  const largest = parts.reduce((a, b) => (b.area > a.area ? b : a));
+  const isTiny = largest.area < 0.0001; // 約4,000km²
+  if (!capital || !isTiny) return middleOf(largest);
+  return middleOf(parts.reduce((a, b) => (distance(b.centroid, capital) < distance(a.centroid, capital) ? b : a)));
+}
+
+/** 国名を真ん中に置くと、都市の点と文字が重なるか。両方が見え始める拡大率で比べる */
+function overlaps(name: string, at: LngLat, zoom: number, city: Feature): boolean {
+  const spot = city.geometry.coordinates as LngLat;
+  const z = Math.max(zoom, city.properties.zoom) + 0.3;
+  const pxPerDegree = (512 * 2 ** z) / 360 / Math.cos(at[1] * RAD);
+  const [dx, dy] = offset(spot, at).map((d) => Math.abs(d) * pxPerDegree);
+  const lines = Math.ceil(name.length / 8);
+  return dx < (Math.min(name.length, 8) * 14) / 2 + 6 && dy < (lines * 17) / 2 + 6;
+}
 
 // --- 都市の名前 ---
 const cityKey = (c: Props) => `${c.NAME}/${c.ADM0_A3}`;
@@ -158,19 +213,16 @@ for (const p of byCode.values()) {
     population: UNINHABITED.has(iso) ? null : wb?.value ?? p.POP_EST,
     populationYear: UNINHABITED.has(iso) ? undefined : Number(wb?.date ?? p.POP_YEAR),
     capitals: found.map((f) => f.capital),
-    ...extents.get(id)!,
+    ...extentOf(partsById.get(id)!),
   });
 
   // ラベルが出る拡大率: 大きな国から順に出す
   const zoom = p.MIN_LABEL <= 1.7 ? 2.3 : p.MIN_LABEL <= 2.5 ? 2.8 : p.MIN_LABEL <= 3 ? 3.3 : p.MIN_LABEL <= 4 ? 3.9 : 4.6;
-  const label: [number, number] = [p.LABEL_X, p.LABEL_Y];
-  const near = found.find(({ at }) =>
-    Math.hypot((at[0] - label[0]) * Math.cos((at[1] * Math.PI) / 180), at[1] - label[1]) < COMPACT_DEGREES);
-  countryLabels.push(point(near?.at ?? label, { id, name, zoom, order: p.LABELRANK, compact: Boolean(near) }));
-  search.push({ kind: "country", id, name, at: near?.at ?? label, zoom, words: [p.NAME_LONG, p.NAME_JA, ...(ALIASES[iso] ?? [])] });
+  countryLabels.push(point(labelPoint(partsById.get(id)!, found[0]?.at), { id, name, zoom, order: p.LABELRANK, compact: false }));
+  search.push({ kind: "country", id, name, at: [0, 0], zoom, words: [p.NAME_LONG, p.NAME_JA, ...(ALIASES[iso] ?? [])] });
   for (const f of found) {
     search.push({ kind: "capital", id, name: f.capital.name, at: f.at, zoom: Math.max(3.6, zoom + 0.5), words: f.words });
-    places.push(point(f.at, { id, name: f.capital.name, capital: true, zoom: Math.max(3.6, zoom + 0.5), order: p.LABELRANK, compact: near === f }));
+    places.push(point(f.at, { id, name: f.capital.name, capital: true, zoom: Math.max(3.6, zoom + 0.5), order: p.LABELRANK, compact: false }));
   }
 }
 
@@ -184,6 +236,19 @@ for (const c of cities.toSorted((a, b) => b.POP_MAX - a.POP_MAX)) {
   const zoom = rank <= 1 ? 4.2 : rank <= 2 ? 4.8 : rank <= 3 ? 5.4 : 5.9;
   search.push({ kind: "city", id, name: cityName(c), at: [c.LONGITUDE, c.LATITUDE], zoom, words: cityWords(c) });
   places.push(point([c.LONGITUDE, c.LATITUDE], { id, name: cityName(c), capital: false, zoom, order: 100 - Math.log10(c.POP_MAX + 1), compact: false }));
+}
+
+// --- 国名が都市と重なる国だけ、国名をその都市の真上へ逃がす ---
+for (const label of countryLabels) {
+  const { id, name, zoom } = label.properties;
+  const city = places // 首都が先、次に大きい都市の順に並んでいる
+    .filter((c) => c.properties.id === id)
+    .find((c) => overlaps(name, label.geometry.coordinates, zoom, c));
+  if (city) {
+    label.geometry.coordinates = city.geometry.coordinates;
+    label.properties.compact = city.properties.compact = true;
+  }
+  search.find((e) => e.kind === "country" && e.id === id)!.at = label.geometry.coordinates;
 }
 
 // 候補は 国 → 首都 → 都市(人口の多い順)に並べる
