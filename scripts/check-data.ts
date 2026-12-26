@@ -8,7 +8,9 @@ import type { Country, SearchEntry } from "../src/types";
 const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 const countries: Country[] = json("src/generated/countries.json");
 const ids = new Set(countries.map((c) => c.id));
-const shapeIds = new Set<string>(json("public/data/countries.geojson").features.map((f: any) => f.properties.id));
+/** 国の形(国境の線は除く) */
+const landOf = (file: string): any[] => json(`public/data/${file}.geojson`).features.filter((f: any) => f.geometry?.type.includes("Polygon"));
+const shapeIds = new Set<string>(landOf("countries").map((f) => f.properties.id));
 const labels = json("public/data/country-labels.geojson").features;
 const places = json("public/data/places.geojson").features;
 const errors: string[] = [];
@@ -37,8 +39,12 @@ const covers = (list: number[], z: number) => list.some((v) => Math.abs(v - z) <
 for (const { properties: p } of labels) expect(covers(zooms("COUNTRY"), p.zoom), `${p.name}: 拡大率 ${p.zoom} の層がない`);
 for (const { properties: p } of places) expect(covers(zooms(p.capital ? "CAPITAL" : "CITY"), p.zoom), `${p.name}: 拡大率 ${p.zoom} の層がない`);
 
-const holes = await landHoles(readFileSync("public/data/countries.geojson", "utf8"));
-expect(holes.length === 0, `陸地に穴がある: ${holes.map((h) => h[0]).join(" / ")}`);
+for (const file of ["countries", "countries-far"]) {
+  const holes = await landHoles(JSON.stringify({ type: "FeatureCollection", features: landOf(file) }));
+  expect(holes.length === 0, `${file}: 陸地に穴がある: ${holes.map((h) => h[0]).join(" / ")}`);
+}
+const farIds = new Set<string>(landOf("countries-far").map((f) => f.properties.id));
+for (const id of shapeIds) expect(farIds.has(id), `${id}: 引いて見る用の形がない`);
 
 const seen = new Set<string>();
 for (const { properties: p } of places) {

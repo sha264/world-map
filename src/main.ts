@@ -6,7 +6,7 @@ import { renderCard } from "./card";
 import { setupSearch } from "./search";
 import countryList from "./generated/countries.json";
 import searchList from "./generated/search.json";
-import { countryLabelLayers, labelLayerZooms, mapStyle, placeLayers, selectedLayers, selectedPlacesFilter } from "./style";
+import { countryLabelLayers, labelLayerZooms, landLayerIds, landSources, mapStyle, placeLayers, selectedLayers, WARMUP } from "./style";
 import { mapFont, theme } from "./theme";
 import type { Country, SearchEntry } from "./types";
 
@@ -64,6 +64,8 @@ const map = new GlobeMap({
   pitchWithRotate: false,
   touchPitch: false,
   fadeDuration: 200,
+  // 3倍の画面でも2倍で描く。見た目はほぼ変わらず、塗る画素は半分以下になる
+  pixelRatio: Math.min(devicePixelRatio, 2),
   attributionControl: false,
 });
 map.addControl(new AttributionControl({ compact: true }), "bottom-right");
@@ -110,34 +112,56 @@ map.on("style.load", () => {
     const { image, options } = dot(color, name === "capital");
     map.addImage(name, image, options);
   }
+  map.addImage(WARMUP, new ImageData(1, 1)); // 透明
 });
 
 // --- 国の選択 ---
 let selected: string | null = null;
 
+function highlight(id: string, on: boolean) {
+  for (const source of landSources) if (map.getSource(source)) map.setFeatureState({ source, id }, { selected: on });
+}
+
 function select(id: string | null) {
   markCity(null);
   if (id === selected) return;
-  if (selected) map.setFeatureState({ source: "countries", id: selected }, { selected: false });
+  if (selected) highlight(selected, false);
   selected = id;
-  for (const layer of selectedLayers) if (map.getLayer(layer)) map.setFilter(layer, selectedPlacesFilter(id));
+  const places = id ? placesOf(id) : [];
+  showPoints("selected", places.map((p, order) => [p, { id: p.id, name: p.name, capital: p.kind === "capital", compact: p.compact ?? false, order }]));
   if (!id) {
     card.hidden = true;
     // カードが空けていた分を戻し、地球儀を画面全体の真ん中へ
     if (map.getPadding().bottom) map.easeTo({ padding: { bottom: 0 }, duration: 400 });
     return;
   }
-  map.setFeatureState({ source: "countries", id }, { selected: true });
-  renderCard(card, countries.get(id)!, placesOf(id), { onClose: () => select(null), onPlace: visit });
+  highlight(id, true);
+  renderCard(card, countries.get(id)!, places, { onClose: () => select(null), onPlace: visit });
+}
+
+/** 地図に重ねる点を入れ替える */
+const shown = new Map<string, number>();
+function showPoints(source: "selected" | "found", points: [SearchEntry, Record<string, unknown>][]) {
+  if (!points.length && !shown.get(source)) return; // 空のままなら描き直さない
+  shown.set(source, points.length);
+  map.getSource<GeoJSONSource>(source)?.setData({
+    type: "FeatureCollection",
+    features: points.map(([p, properties]) => ({ type: "Feature", properties, geometry: { type: "Point", coordinates: p.at } })),
+  });
 }
 
 /** 検索で選んだ都市を目立たせる */
-function markCity(entry: SearchEntry | null) {
-  map.getSource<GeoJSONSource>("found")?.setData({
-    type: "FeatureCollection",
-    features: entry ? [{ type: "Feature", properties: { name: entry.name, icon: entry.kind }, geometry: { type: "Point", coordinates: entry.at } }] : [],
-  });
-}
+const markCity = (entry: SearchEntry | null) =>
+  showPoints("found", entry ? [[entry, { id: entry.id, name: entry.name, icon: entry.kind }]] : []);
+
+// 文字と点の描画の準備は、初めて描くときに画面を止める。最初のタップや拡大で止まらないよう、
+// 地球儀が出たあとの空き時間に、見えない文字を1つ描いて済ませておく
+map.once("idle", () => {
+  if (selected || shown.get("found")) return;
+  const { lng, lat } = map.getCenter();
+  showPoints("found", [[{ at: [lng, lat] } as SearchEntry, { id: "", name: "ア", icon: WARMUP }]]);
+  map.once("idle", () => { if (!selected) markCity(null); });
+});
 
 /** 検索の候補やカードの都市名から、その場所へ飛ぶ */
 function visit(entry: SearchEntry) {
@@ -165,10 +189,10 @@ function hitAt({ x, y }: { x: number; y: number }): Hit | null {
   const pick = (area: PointLike | [PointLike, PointLike], layers: string[]): Hit | undefined => {
     const f = map.queryRenderedFeatures(area, { layers }).find((f) => countries.has(f.properties.id));
     if (!f) return undefined;
-    const isCity = f.source === "places" || f.source === "found";
+    const isCity = !landSources.includes(f.source) && f.source !== "country-labels";
     return { id: f.properties.id, city: isCity && f.geometry.type === "Point" ? (f.geometry.coordinates as [number, number]) : undefined };
   };
-  return pick(around(4), ["found", ...selectedLayers, ...countryLabelLayers, ...placeLayers]) ?? pick([x, y], ["land"]) ?? pick(around(10), ["land"]) ?? null;
+  return pick(around(4), ["found", ...selectedLayers, ...countryLabelLayers, ...placeLayers]) ?? pick([x, y], landLayerIds) ?? pick(around(10), landLayerIds) ?? null;
 }
 
 map.on("click", (e: MapMouseEvent) => {
@@ -197,9 +221,12 @@ function centerOn({ id, city }: Hit) {
   map.easeTo({ center, zoom, padding: { bottom: coveredHeight() }, duration: 700 });
 }
 
-map.on("mousemove", (e) => {
-  if (!map.isMoving()) map.getCanvas().style.cursor = hitAt(e.point) ? "pointer" : "";
-});
+// 指の操作でもタップのたびに mousemove が届くので、マウスのある端末だけで調べる
+if (matchMedia("(hover: hover)").matches) {
+  map.on("mousemove", (e) => {
+    if (!map.isMoving()) map.getCanvas().style.cursor = hitAt(e.point) ? "pointer" : "";
+  });
+}
 
 // --- ボタンとキー ---
 const on = (id: string, action: () => void) => document.getElementById(id)!.addEventListener("click", action);

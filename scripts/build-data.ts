@@ -24,6 +24,8 @@ const SOURCES = {
 };
 /** 残す頂点の割合。小さいほど形が単純になる */
 const DETAIL = "8%";
+/** 引いて見る用の形で残す細かさ(m)。この用途で最も拡大したときの、画面の約1px */
+const FAR_DETAIL = 16000;
 
 type Props = Record<string, any>;
 interface Feature { type: "Feature"; properties: Props; geometry: { type: string; coordinates: any } }
@@ -77,6 +79,18 @@ const out: Record<string, Uint8Array> = await mapshaper.applyCommands(
   ].join(" "),
   { "world.json": JSON.stringify(shapes) },
 );
+// 引いて見る用。塗りと国境を同じ形から作るので、簡略にしても互いにずれない
+Object.assign(out, await mapshaper.applyCommands(
+  [
+    "-i countries.json",
+    `-simplify weighted interval=${FAR_DETAIL} keep-shapes`,
+    "-clean",
+    "-o countries-far.geojson precision=0.001",
+    "-innerlines",
+    "-o borders-far.geojson precision=0.001",
+  ].join(" "),
+  { "countries.json": Buffer.from(out["countries.geojson"]).toString() },
+));
 
 // --- 国の中心と広がり(球面上で計算するので、日付変更線をまたぐ国でもずれない) ---
 type Vec = [number, number, number];
@@ -269,6 +283,7 @@ for (const label of countryLabels) {
   if (city) {
     label.geometry.coordinates = city.geometry.coordinates;
     label.properties.compact = city.properties.compact = true;
+    search.find((e) => e.kind !== "country" && e.id === id && e.name === city.properties.name)!.compact = true;
   }
   search.find((e) => e.kind === "country" && e.id === id)!.at = label.geometry.coordinates;
 }
@@ -282,8 +297,13 @@ for (const dir of ["public/data", "public/flags", "src/generated"]) {
   await rm(dir, { recursive: true, force: true });
   await mkdir(dir, { recursive: true });
 }
-await writeFile("public/data/countries.geojson", out["countries.geojson"]);
-await writeFile("public/data/borders.geojson", out["borders.geojson"]);
+// 国の形と国境は1つのファイルにする。地図はデータの数だけ下準備を描くので、分けるとその分重くなる
+for (const suffix of ["", "-far"]) {
+  const land: Collection = JSON.parse(Buffer.from(out[`countries${suffix}.geojson`]).toString());
+  const lines: { geometries: Feature["geometry"][] } = JSON.parse(Buffer.from(out[`borders${suffix}.geojson`]).toString());
+  const borders = lines.geometries.map((geometry): Feature => ({ type: "Feature", properties: {}, geometry }));
+  await writeFile(`public/data/countries${suffix}.geojson`, JSON.stringify(collection([...land.features, ...borders])));
+}
 await writeFile("public/data/country-labels.geojson", JSON.stringify(collection(countryLabels)));
 await writeFile("public/data/places.geojson", JSON.stringify(collection(places)));
 await writeFile("src/generated/countries.json", JSON.stringify(countries, null, 1));

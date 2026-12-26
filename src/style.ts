@@ -1,4 +1,4 @@
-import type { ExpressionSpecification, FilterSpecification, LayerSpecification, StyleSpecification } from "maplibre-gl";
+import type { ExpressionSpecification, LayerSpecification, StyleSpecification } from "maplibre-gl";
 import { theme } from "./theme";
 
 const COUNTRY_ZOOMS = [2.3, 2.8, 3.3, 3.9, 4.6];
@@ -24,7 +24,12 @@ const placeAnchors = compact(
 
 /** 選んだ国の都市を描く層 */
 export const selectedLayers = ["selected-dots", "selected-names"];
-export const selectedPlacesFilter = (id: string | null): FilterSpecification => ["==", ["get", "id"], id ?? "-"];
+
+/**
+ * 1色でも「データで変わる色」の形で書く。一定の色とでは描画プログラムが別になり、
+ * 文字の層をすべてこの形にそろえておけば、起動後の準備(WARMUP)が1回で済む。
+ */
+const textColor = (color: string): ExpressionSpecification => ["case", ["has", "name"], color, color];
 
 function placeLayer(kind: "capital" | "city", z: number): LayerSpecification {
   const isCapital = kind === "capital";
@@ -47,7 +52,7 @@ function placeLayer(kind: "capital" | "city", z: number): LayerSpecification {
       "symbol-sort-key": ["get", "order"],
     },
     paint: {
-      "text-color": isCapital ? theme.capital : theme.cityText,
+      "text-color": textColor(isCapital ? theme.capital : theme.cityText),
       "text-halo-color": theme.halo,
       "text-halo-width": 1.4,
     },
@@ -71,7 +76,7 @@ function countryLayer(z: number): LayerSpecification {
       "text-padding": 3,
       "symbol-sort-key": ["get", "order"],
     },
-    paint: { "text-color": theme.countryText, "text-halo-color": theme.halo, "text-halo-width": 1.6 },
+    paint: { "text-color": textColor(theme.countryText), "text-halo-color": theme.halo, "text-halo-width": 1.6 },
   };
 }
 
@@ -79,8 +84,7 @@ function countryLayer(z: number): LayerSpecification {
 const selectedDotsLayer: LayerSpecification = {
   id: "selected-dots",
   type: "symbol",
-  source: "places",
-  filter: selectedPlacesFilter(null),
+  source: "selected",
   layout: {
     "icon-image": ["case", ["get", "capital"], "capital", "city"],
     "icon-allow-overlap": true,
@@ -94,8 +98,7 @@ const selectedDotsLayer: LayerSpecification = {
 const selectedNamesLayer: LayerSpecification = {
   id: "selected-names",
   type: "symbol",
-  source: "places",
-  filter: selectedPlacesFilter(null),
+  source: "selected",
   layout: {
     "text-field": ["get", "name"],
     "text-font": ["sans-serif"],
@@ -113,6 +116,9 @@ const selectedNamesLayer: LayerSpecification = {
   },
 };
 
+/** 見えない点と文字。描画の準備を先に済ませるために使う */
+export const WARMUP = "warmup";
+
 /** 検索で選んだ都市。混んでいても必ず出す */
 const foundLayer: LayerSpecification = {
   id: "found",
@@ -125,7 +131,7 @@ const foundLayer: LayerSpecification = {
     "text-allow-overlap": true,
     "text-field": ["get", "name"],
     "text-font": boldFont,
-    "text-size": 16,
+    "text-size": ["case", ["==", ["get", "icon"], WARMUP], 0, 16],
     "text-anchor": "top",
     "text-offset": [0, 0.6],
     "text-max-width": 20,
@@ -140,23 +146,28 @@ const foundLayer: LayerSpecification = {
 /** 公開先がサブフォルダでも、読み込み役の別スレッドから正しく届く形にする */
 const data = (name: string) => new URL(`${import.meta.env.BASE_URL}data/${name}.geojson`, document.baseURI).href;
 
-export const mapStyle: StyleSpecification = {
-  version: 8,
-  projection: { type: "globe" },
-  sources: {
-    countries: { type: "geojson", data: data("countries"), promoteId: "id", tolerance: 0.2, attribution: "Natural Earth / World Bank" },
-    borders: { type: "geojson", data: data("borders"), tolerance: 0.2 },
-    "country-labels": { type: "geojson", data: data("country-labels") },
-    places: { type: "geojson", data: data("places") },
-    found: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
-  },
-  layers: [
-    { id: "ocean", type: "background", paint: { "background-color": theme.ocean } },
+/**
+ * ここから先は細かい形で描く。地球儀全体が見えるときに細かい形を使うと、見分けられない海岸線のために
+ * 1コマ50万個の三角形を描くことになり、スマホで重い。
+ */
+const NEAR_ZOOM = 2.6;
+/** 国の形を描く層。タップの判定にも使う */
+export const landLayerIds = ["land", "land-far"];
+/** 国の形のデータ。選んだ国の色は両方に付ける */
+export const landSources = ["countries", "countries-far"];
+
+/** 細かい形は少し手前から読み込んでおき、簡略な形は少し後まで下に敷く。切り替わりで海が見えないようにするため */
+function landLayers(suffix: "" | "-far", range: { minzoom?: number; maxzoom?: number }): LayerSpecification[] {
+  const opacity: ExpressionSpecification | number = suffix ? 1 : ["step", ["zoom"], 0, NEAR_ZOOM, 1];
+  return [
     {
-      id: "land",
+      id: `land${suffix}`,
       type: "fill",
-      source: "countries",
+      source: `countries${suffix}`,
+      filter: ["==", ["geometry-type"], "Polygon"],
+      ...range,
       paint: {
+        "fill-opacity": opacity,
         "fill-color": [
           "case",
           ["boolean", ["feature-state", "selected"], false], theme.selected,
@@ -167,12 +178,34 @@ export const mapStyle: StyleSpecification = {
       },
     },
     {
-      id: "borders",
+      id: `borders${suffix}`,
       type: "line",
-      source: "borders",
-      layout: { "line-join": "round", "line-cap": "round" },
-      paint: { "line-color": theme.border, "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.6, 4, 1.4, 7, 2.4] },
+      source: `countries${suffix}`,
+      filter: ["==", ["geometry-type"], "LineString"],
+      ...range,
+      ...(suffix ? { maxzoom: NEAR_ZOOM } : { layout: { "line-join": "round", "line-cap": "round" } }),
+      paint: { "line-opacity": opacity, "line-color": theme.border, "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.6, 4, 1.4, 7, 2.4] },
     },
+  ];
+}
+
+export const mapStyle: StyleSpecification = {
+  version: 8,
+  projection: { type: "globe" },
+  sources: {
+    countries: { type: "geojson", data: data("countries"), promoteId: "id", tolerance: 0.2, attribution: "Natural Earth / World Bank" },
+    // すでに簡略にしてあるので、表示時にはさらに間引かない
+    "countries-far": { type: "geojson", data: data("countries-far"), promoteId: "id", tolerance: 0.05 },
+    "country-labels": { type: "geojson", data: data("country-labels") },
+    places: { type: "geojson", data: data("places") },
+    // 選んだ国の分だけを入れる。places を絞り込むと、選ぶたびに全都市を作り直すことになり重い
+    selected: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+    found: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+  },
+  layers: [
+    { id: "ocean", type: "background", paint: { "background-color": theme.ocean } },
+    ...landLayers("-far", { maxzoom: NEAR_ZOOM + 0.5 }),
+    ...landLayers("", { minzoom: NEAR_ZOOM - 0.5 }),
     // 後ろの層ほど場所取りで優先される: 都市 < 首都 < 国名、小さい国 < 大きい国
     ...CITY_ZOOMS.toReversed().map((z) => placeLayer("city", z)),
     ...CAPITAL_ZOOMS.toReversed().map((z) => placeLayer("capital", z)),

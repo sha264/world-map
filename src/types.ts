@@ -31,6 +31,8 @@ export interface SearchEntry {
   at: [number, number];
   /** 地図に名前が出始める拡大率 */
   zoom: number;
+  /** 国名が真上にあるので、名前を点の下に置く */
+  compact?: true;
   /** 英名・読み・別名 */
   words: string[];
 }
