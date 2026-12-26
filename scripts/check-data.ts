@@ -49,6 +49,10 @@ for (const { properties: p } of places) {
 
 // 検索: 代表的な入力で、期待する候補が先頭に来るか
 const entries: SearchEntry[] = json("src/generated/search.json");
+// カードの首都名は、この一覧の位置へ移動する
+for (const c of countries) for (const { name } of c.capitals) {
+  expect(entries.some((e) => e.kind === "capital" && e.id === c.id && e.name === name), `${c.name}: 首都${name}の位置がない`);
+}
 expect(entries.length === labels.length + places.length, "検索の候補数が地図の名前の数と合わない");
 for (const [query, name] of [
   ["日本", "日本"], ["にほん", "日本"], ["japan", "日本"], ["ふらんす", "フランス"], ["べとなむ", "ベトナム"], 

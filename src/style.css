@@ -81,12 +81,13 @@ button:focus-visible { outline: 3px solid #2f7fb8; outline-offset: 2px; }
 .card dt { font-size: 13px; color: var(--muted); }
 .card dd { margin: 0; font-size: 17px; font-weight: 600; }
 .card small { margin-left: 8px; font-size: 12px; font-weight: 400; color: var(--muted); }
-.card-capital { display: block; color: var(--capital); }
+.card-places { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 /* 都市が多い国では、この中だけをスクロールする。3行目を半分見せて続きがあることを示す */
-.card-cities { display: flex; flex-wrap: wrap; gap: 6px; max-height: 92px; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none; }
-.card-cities button { min-height: 32px; padding: 4px 10px; border-radius: 8px; background: #f1eee5; font-size: 14px; }
-.card-cities button:hover { background: #e6e1d3; }
-.card-cities button:focus-visible { outline-offset: -2px; }
+.card-cities { max-height: 92px; overflow-y: auto; overscroll-behavior: contain; }
+.card-places button { min-height: 32px; padding: 4px 10px; border-radius: 8px; background: #f1eee5; font-size: 14px; }
+.card-capitals button { color: var(--capital); font-size: 16px; }
+.card-places button:hover { background: #e6e1d3; }
+.card-places button:focus-visible { outline-offset: -2px; }
 .card-close { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border-radius: 50%; background: none; font-size: 22px; line-height: 1; color: var(--muted); }
 .card-close:hover { background: #f6f4ee; }
 

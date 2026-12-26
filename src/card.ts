@@ -23,9 +23,9 @@ function row(label: string, ...value: (Node | string)[]) {
   return el("div", "card-row", el("dt", "", label), el("dd", "", ...value));
 }
 
-interface Actions { onClose: () => void; onCity: (city: SearchEntry) => void }
+interface Actions { onClose: () => void; /** 首都・都市の名前をタップしたとき */ onPlace: (place: SearchEntry) => void }
 
-export function renderCard(card: HTMLElement, country: Country, cities: SearchEntry[], { onClose, onCity }: Actions) {
+export function renderCard(card: HTMLElement, country: Country, places: SearchEntry[], { onClose, onPlace }: Actions) {
   const flag = el("img", "card-flag");
   flag.src = `${import.meta.env.BASE_URL}flags/${country.id}.svg`;
   flag.alt = `${country.name}の旗`;
@@ -35,26 +35,27 @@ export function renderCard(card: HTMLElement, country: Country, cities: SearchEn
   close.ariaLabel = "閉じる";
   close.addEventListener("click", onClose);
 
+  const placeButton = (place: SearchEntry, note?: string) => {
+    const button = el("button", "", place.name, ...(note ? [el("small", "", note)] : []));
+    button.type = "button";
+    button.addEventListener("click", () => onPlace(place));
+    return el("li", "", button);
+  };
+
   const facts = el("dl", "card-facts");
   if (country.population === null) facts.append(row("人口", "定住者なし"));
   else facts.append(row("人口", formatPopulation(country.population), el("small", "", `${country.populationYear}年`)));
   if (country.capitals.length) {
-    facts.append(row(
-      country.belongsTo ? "主都" : "首都",
-      ...country.capitals.map((c) => el("span", "card-capital", c.name, ...(c.note ? [el("small", "", c.note)] : []))),
-    ));
+    const capitals = places.filter((p) => p.kind === "capital");
+    facts.append(row(country.belongsTo ? "主都" : "首都", el("ul", "card-places card-capitals",
+      ...country.capitals.map((c) => placeButton(capitals.find((p) => p.name === c.name)!, c.note)))));
   }
 
+  const cities = places.filter((p) => p.kind === "city");
   if (cities.length) {
-    const list = el("ul", "card-cities");
+    const list = el("ul", "card-places card-cities", ...cities.map((c) => placeButton(c)));
     list.tabIndex = 0; // 多い国ではスクロールするので、キーボードでも届くようにする
     list.ariaLabel = `${country.name}の主要都市`;
-    for (const city of cities) {
-      const button = el("button", "", city.name);
-      button.type = "button";
-      button.addEventListener("click", () => onCity(city));
-      list.append(el("li", "", button));
-    }
     facts.append(row("主要都市", list));
   }
 

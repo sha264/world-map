@@ -13,8 +13,8 @@ import type { Country, SearchEntry } from "./types";
 setWorkerUrl(workerUrl);
 
 const countries = new Map((countryList as Country[]).map((c) => [c.id, c]));
-/** その国の、首都以外の都市(人口の多い順) */
-const citiesOf = (id: string) => (searchList as SearchEntry[]).filter((e) => e.kind === "city" && e.id === id);
+/** その国の首都と都市(都市は人口の多い順) */
+const placesOf = (id: string) => (searchList as SearchEntry[]).filter((e) => e.kind !== "country" && e.id === id);
 const container = document.querySelector<HTMLElement>("#map")!;
 const card = document.querySelector<HTMLElement>("#card")!;
 
@@ -128,7 +128,7 @@ function select(id: string | null) {
     return;
   }
   map.setFeatureState({ source: "countries", id }, { selected: true });
-  renderCard(card, countries.get(id)!, citiesOf(id), { onClose: () => select(null), onCity: visit });
+  renderCard(card, countries.get(id)!, placesOf(id), { onClose: () => select(null), onPlace: visit });
 }
 
 /** 検索で選んだ都市を目立たせる */
