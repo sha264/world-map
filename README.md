@@ -27,6 +27,12 @@
 - 人口: 世界銀行の最新値。ない地域は Natural Earth の推計値(年はカードに表示)
 - 国旗: flag-icons(MIT)
 
+## 端末への保存
+
+https://sha264.github.io/ をアプリとして開くと、このサイトも丸ごと端末に保存され、圏外でも開ける。仕組みは [sha264.github.io](https://github.com/sha264/sha264.github.io) の README にある。公開のとき `dist/` の全ファイルが自動で対象になるので、ファイルを足しても作業はない。
+
+- 地図に渡す GeoJSON は `src/style.ts` の `data` を通す。地図の別スレッドに読ませると、iPhone の圏外で出ない
+
 ## 公開
 
 `main` に入ると `.github/workflows/pages.yml` が確認・ビルドし、GitHub Pages に公開する。確認に落ちたら公開されない。プルリクエストでは確認とビルドだけを行う。

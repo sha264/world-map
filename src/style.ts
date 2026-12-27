@@ -143,8 +143,12 @@ const foundLayer: LayerSpecification = {
   },
 };
 
-/** 公開先がサブフォルダでも、読み込み役の別スレッドから正しく届く形にする */
-const data = (name: string) => new URL(`${import.meta.env.BASE_URL}data/${name}.geojson`, document.baseURI).href;
+/**
+ * 地図のデータ。読むのは main.ts の "page://" で、地図の別スレッドには読ませない。
+ * iPhone では別スレッドからの通信が端末内の保存(README の「端末への保存」)を通らず、圏外で国の形が出なくなる
+ */
+const data = (name: string) => `page://${name}.geojson`;
+export const dataUrl = (name: string) => `${import.meta.env.BASE_URL}data/${name}`;
 
 /**
  * ここから先は細かい形で描く。地球儀全体が見えるときに細かい形を使うと、見分けられない海岸線のために

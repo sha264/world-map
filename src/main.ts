@@ -1,4 +1,4 @@
-import { AttributionControl, Map as GlobeMap, setWorkerUrl, type GeoJSONSource, type MapMouseEvent, type PointLike } from "maplibre-gl";
+import { addProtocol, AttributionControl, Map as GlobeMap, setWorkerUrl, type GeoJSONSource, type MapMouseEvent, type PointLike } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./style.css";
@@ -6,11 +6,16 @@ import { renderCard } from "./card";
 import { setupSearch } from "./search";
 import countryList from "./generated/countries.json";
 import searchList from "./generated/search.json";
-import { countryLabelLayers, labelLayerZooms, landLayerIds, landSources, mapStyle, placeLayers, REGION_LOAD_ZOOM, regionLayers, regionSource, selectedLayers, WARMUP } from "./style";
+import { countryLabelLayers, dataUrl, labelLayerZooms, landLayerIds, landSources, mapStyle, placeLayers, REGION_LOAD_ZOOM, regionLayers, regionSource, selectedLayers, WARMUP } from "./style";
 import { mapFont, theme } from "./theme";
 import type { Country, SearchEntry } from "./types";
 
 setWorkerUrl(workerUrl);
+addProtocol("page", async ({ url }, { signal }) => {
+  const res = await fetch(dataUrl(url.slice("page://".length)), { signal });
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  return { data: await res.json() };
+});
 
 const countries = new Map((countryList as Country[]).map((c) => [c.id, c]));
 /** その国の首都と都市(都市は人口の多い順) */
